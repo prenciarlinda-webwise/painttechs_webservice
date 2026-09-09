@@ -188,7 +188,7 @@ export default function Footer() {
                 <a
                   href="https://www.websiteandseoagency.com/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="text-gray-400 hover:text-orange-400 transition-colors"
                 >
                   Web Wise
