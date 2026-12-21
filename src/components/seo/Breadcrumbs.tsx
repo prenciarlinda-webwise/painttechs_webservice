@@ -24,36 +24,21 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <>
       <JsonLd data={generateBreadcrumbSchema(schemaItems)} />
-      <div className="bg-gray-100 py-3">
+      <div className="bg-primer py-3">
         <Container>
           <nav aria-label="Breadcrumb">
-            <ol className="flex items-center flex-wrap gap-2 text-sm">
+            <ol className="flex flex-wrap items-center gap-y-1 text-sm">
               {allItems.map((item, index) => (
                 <li key={index} className="flex items-center">
                   {index > 0 && (
-                    <svg
-                      className="w-4 h-4 mx-2 text-gray-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
+                    <span aria-hidden="true" className="mx-2.5 text-ink-soft">/</span>
                   )}
                   {item.href && index < allItems.length - 1 ? (
-                    <Link
-                      href={item.href}
-                      className="text-gray-600 hover:text-teal-500 transition-colors"
-                    >
+                    <Link href={item.href} className="text-ink-soft hover:text-cobalt transition-colors">
                       {item.label}
                     </Link>
                   ) : (
-                    <span className="text-gray-900 font-medium">{item.label}</span>
+                    <span className="font-semibold text-ink">{item.label}</span>
                   )}
                 </li>
               ))}

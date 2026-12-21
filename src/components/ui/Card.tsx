@@ -3,31 +3,13 @@ import { ReactNode } from 'react';
 interface CardProps {
   children: ReactNode;
   className?: string;
+  /** Kept for existing callers; cards no longer lift or cast shadows. */
   hover?: boolean;
   padding?: 'sm' | 'md' | 'lg';
 }
 
-export default function Card({
-  children,
-  className = '',
-  hover = true,
-  padding = 'md',
-}: CardProps) {
-  const paddingClasses = {
-    sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8',
-  };
-
-  const hoverClasses = hover
-    ? 'hover:shadow-xl hover:-translate-y-1 transition-all duration-300'
-    : '';
-
-  return (
-    <div
-      className={`bg-white rounded-xl shadow-lg ${paddingClasses[padding]} ${hoverClasses} ${className}`}
-    >
-      {children}
-    </div>
-  );
+// A plain block. No border, no box, no shadow: content is separated by
+// whitespace and section backgrounds, not by frames.
+export default function Card({ children, className = '' }: CardProps) {
+  return <div className={className}>{children}</div>;
 }

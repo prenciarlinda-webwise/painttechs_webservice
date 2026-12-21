@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Container, SectionHeading, Card } from '@/components/ui';
+import { Container, Button, PageHero, CropImage, FaqList } from '@/components/ui';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
-import PaintChipFAQ from '@/components/features/PaintChipFAQ';
+import QuoteFormButton from '@/components/features/QuoteFormButton';
 import JsonLd from '@/components/seo/JsonLd';
 import { generateMetadata } from '@/lib/metadata';
 import { generateServicesListSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/schema';
@@ -46,8 +46,44 @@ const serviceImages: Record<string, string> = {
   'exterior-painting': '/images/exterior-painting-nocatee-fl-1.webp',
   'cabinet-painting': '/images/cabinet-painting-before-after-nocatee-before-after.webp',
   'pool-deck-painting-staining': '/images/deck-painting-services-nocatee-fl.webp',
-  'commercial-painting': '/images/commercial-painting-company-jacksonville.webp',
+  'commercial-painting': '/images/commercial-painting-services-retail-space.webp',
 };
+
+const whyChoose = [
+  {
+    title: 'Licensed & Insured',
+    body: (
+      <>
+        Fully licensed and insured painting contractor. Your property is protected throughout the project, and our crews follow{' '}
+        <a
+          href="https://www.epa.gov/lead/renovation-repair-and-painting-program-contractors"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link"
+        >
+          EPA Lead-Safe (RRP) practices
+        </a>{' '}
+        on every pre-1978 home.
+      </>
+    ),
+  },
+  {
+    title: 'Premium Quality',
+    body: 'We use top-tier paints from Sherwin-Williams, Benjamin Moore, and PPG for lasting results.',
+  },
+  {
+    title: 'Fast Turnaround',
+    body: 'Efficient project completion without sacrificing quality. We respect your time and schedule.',
+  },
+];
+
+const processSteps = [
+  { step: 1, title: 'Free Estimate', desc: 'We visit your property and provide a detailed, no-obligation quote.' },
+  { step: 2, title: 'Color Selection', desc: 'Our team helps you choose perfect colors for your space.' },
+  { step: 3, title: 'Preparation', desc: 'Thorough surface prep ensures paint adhesion and longevity.' },
+  { step: 4, title: 'Expert Painting', desc: 'Our skilled painters apply premium paints with precision.' },
+  { step: 5, title: 'Final Inspection', desc: 'We walk through together to ensure your complete satisfaction.' },
+];
 
 export default function ServicesPage() {
   return (
@@ -62,218 +98,148 @@ export default function ServicesPage() {
       />
       <Breadcrumbs items={[{ label: 'Services' }]} />
 
-      {/* Hero Section */}
-      <section className="py-16 bg-gradient-to-br from-navy-800 to-navy-900 text-white">
-        <Container>
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Painting Services in <span className="text-teal-400">Jacksonville, FL</span>
-            </h1>
-            <p className="text-xl text-gray-300 leading-relaxed">
-              Paint-Techs LLC is a licensed painting company offering interior, exterior, cabinet, pool deck, and commercial painting services throughout Jacksonville and Northeast Florida, backed by a 5.0-star rating across {BUSINESS_INFO.aggregateRating.reviewCount} Google reviews.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        title="Painting Services in Jacksonville, FL"
+        description={
+          <>
+            Paint-Techs LLC is a licensed painting company offering interior, exterior, cabinet, pool deck, and commercial painting services throughout Jacksonville and Northeast Florida, backed by a 5.0-star rating across {BUSINESS_INFO.aggregateRating.reviewCount} Google reviews.
+          </>
+        }
+        image={{
+          src: '/images/hero-painting-jacksonville-fl-3.webp',
+          alt: 'White stucco home with a brown roof and paver driveway',
+        }}
+      >
+        <QuoteFormButton variant="primary" size="lg" title="Request a free painting quote" promoTag="services-hero">
+          Get Free Quote
+        </QuoteFormButton>
+        <Button href={`tel:${BUSINESS_INFO.phoneRaw}`} variant="white" size="lg" external>
+          Call {BUSINESS_INFO.phone}
+        </Button>
+      </PageHero>
 
-      {/* Direct-answer block for "painting services jacksonville" / "painting company jacksonville" AEO/AI-Overview intent */}
-      <section className="py-10 bg-white border-b border-gray-100">
+      {/* Direct-answer block for "painting services jacksonville" / "painting company jacksonville" AEO/AI-Overview intent,
+          then the services: two large photo tiles, then three */}
+      <section className="section bg-white">
         <Container>
-          <div className="max-w-3xl bg-teal-50 border border-teal-200 rounded-2xl p-6">
-            <h2 className="text-xl font-bold text-navy-800 mb-2">What painting company should I hire in Jacksonville?</h2>
-            <p className="text-gray-700 leading-relaxed">
-              Choose a Jacksonville painting company that is licensed and insured, gives a free written estimate with a fixed price, and shows recent local reviews. Paint-Techs LLC meets all three: licensed and insured since {BUSINESS_INFO.foundedYear}, free on-site estimates daily until 10 PM, and a 5.0-star rating across {BUSINESS_INFO.aggregateRating.reviewCount} Google reviews across Jacksonville and Northeast Florida.
-            </p>
-          </div>
-        </Container>
-      </section>
+          <h2 className="max-w-[24ch]">What painting company should I hire in Jacksonville?</h2>
+          <p className="mt-6 text-lg max-w-[70ch]">
+            Choose a Jacksonville painting company that is licensed and insured, gives a free written estimate with a fixed price, and shows recent local reviews. Paint-Techs LLC meets all three: licensed and insured since {BUSINESS_INFO.foundedYear}, free on-site estimates daily until 10 PM, and a 5.0-star rating across {BUSINESS_INFO.aggregateRating.reviewCount} Google reviews across Jacksonville and Northeast Florida.
+          </p>
 
-      {/* Services Grid */}
-      <section className="py-20 bg-white">
-        <Container>
-          <div className="grid md:grid-cols-2 gap-8">
-            {servicesData.map((service) => (
-              <Link key={service.id} href={`/${service.slug}`}>
-                <div className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group h-full border border-gray-100 hover:border-teal-500">
-                  {/* Service Image */}
-                  <div className="relative h-56 overflow-hidden">
-                    <Image
+          <div className="mt-16 md:mt-20 grid md:grid-cols-6 gap-x-8 gap-y-16">
+            {servicesData.map((service, index) => (
+              <Link
+                key={service.id}
+                href={`/${service.slug}`}
+                className={`group block ${index < 2 ? 'md:col-span-3' : 'md:col-span-2'}`}
+              >
+                <div className="overflow-hidden">
+                  {service.slug === 'cabinet-painting' ? (
+                    <CropImage
                       src={serviceImages[service.slug]}
                       alt={`${service.name} in Jacksonville FL`}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      sourceWidth={1024}
+                      sourceHeight={1024}
+                      crop={{ x: 520, y: 330, width: 489, height: 367 }}
+                      sizes="(min-width: 768px) 800px, 200vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-navy-900/20 to-transparent"></div>
-                    <h2 className="absolute bottom-4 left-6 right-6 text-2xl font-bold text-white">
-                      {service.name}
-                    </h2>
-                  </div>
-
-                  {/* Service Content */}
-                  <div className="p-6">
-                    <p className="text-gray-600 mb-4">
-                      {service.description}
-                    </p>
-                    <ul className="space-y-2 mb-6">
-                      {service.benefits.slice(0, 4).map((benefit, index) => (
-                        <li key={index} className="flex items-center gap-2 text-sm text-gray-600">
-                          <svg className="w-4 h-4 text-teal-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                          </svg>
-                          {benefit}
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="inline-flex items-center text-teal-500 font-semibold group-hover:gap-2 transition-all">
-                      Learn More
-                      <svg className="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </div>
+                  ) : (
+                    <div className="relative aspect-[4/3]">
+                      <Image
+                        src={serviceImages[service.slug]}
+                        alt={`${service.name} in Jacksonville FL`}
+                        fill
+                        sizes={index < 2 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
+                <h2 className="mt-6 text-2xl">{service.name}</h2>
+                <p className="mt-3 text-ink-soft">{service.description}</p>
+                <ul className="list-square mt-4 space-y-1.5 text-sm">
+                  {service.benefits.slice(0, 4).map((benefit, benefitIndex) => (
+                    <li key={benefitIndex}>{benefit}</li>
+                  ))}
+                </ul>
+                <span className="link inline-block mt-5">Learn more</span>
               </Link>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Service Areas — locations come first */}
-      <section className="py-16 bg-gray-50">
+      {/* Service areas, then the map */}
+      <section className="section bg-primer">
         <Container>
-          <SectionHeading
-            title="Service areas across Northeast Florida"
-            subtitle="Every service above runs in each of these communities. Click a location to see local pricing, neighborhood specifics, and recent projects."
-          />
-
-          <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-3">
+          <h2>Service areas across Northeast Florida</h2>
+          <p className="lead mt-4">
+            Every service above runs in each of these communities. Click a location to see local pricing, neighborhood specifics, and recent projects.
+          </p>
+          <ul className="mt-10 grid grid-cols-2 md:grid-cols-5 gap-x-8 gap-y-6">
             {locationsData.map((location) => (
-              <Link
-                key={location.slug}
-                href={`/${location.slug}-house-painters`}
-                className="group bg-white rounded-2xl px-4 py-3 border border-gray-200 hover:border-orange-300 hover:shadow-md transition-all"
-              >
-                <div className="font-semibold text-navy-800 group-hover:text-orange-600 transition-colors">
+              <li key={location.slug}>
+                <Link href={`/${location.slug}-house-painters`} className="link">
                   {location.name}
-                </div>
-                <div className="text-xs text-gray-500">{location.county}</div>
-              </Link>
+                </Link>
+                <span className="block mt-1 text-sm text-ink-soft">{location.county}</span>
+              </li>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Map — comes after the locations list */}
-      <section className="py-12 bg-white">
-        <Container>
-          <Card className="p-0 overflow-hidden" hover={false}>
-            <iframe
-              src="https://maps.google.com/maps?q=Paint-Techs+LLC+Painting+Company+Jacksonville+FL&z=11&output=embed"
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Paint-Techs LLC service area map"
-            ></iframe>
-          </Card>
+          </ul>
+          <iframe
+            src="https://maps.google.com/maps?q=Paint-Techs+LLC+Painting+Company+Jacksonville+FL&z=11&output=embed"
+            width="100%"
+            height="400"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Paint-Techs LLC service area map"
+            className="block w-full mt-12"
+          ></iframe>
         </Container>
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 bg-gray-50">
+      <section className="section bg-white">
         <Container>
-          <SectionHeading
-            title="Why Choose Paint-Techs?"
-            subtitle="We're committed to delivering exceptional results on every project"
-          />
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="text-center">
-              <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
+          <h2>Why Choose Paint-Techs?</h2>
+          <div className="mt-10 grid md:grid-cols-3 gap-x-10 gap-y-10">
+            {whyChoose.map((item) => (
+              <div key={item.title}>
+                <h3>{item.title}</h3>
+                <p className="mt-3 text-ink-soft">{item.body}</p>
               </div>
-              <h3 className="text-xl font-bold text-navy-800 mb-3">Licensed & Insured</h3>
-              <p className="text-gray-600">
-                Fully licensed and insured painting contractor. Your property is protected throughout the project, and our crews follow{' '}
-                <a
-                  href="https://www.epa.gov/lead/renovation-repair-and-painting-program-contractors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-teal-600 hover:underline"
-                >
-                  EPA Lead-Safe (RRP) practices
-                </a>{' '}
-                on every pre-1978 home.
-              </p>
-            </Card>
-
-            <Card className="text-center">
-              <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-navy-800 mb-3">Premium Quality</h3>
-              <p className="text-gray-600">
-                We use top-tier paints from Sherwin-Williams, Benjamin Moore, and PPG for lasting results.
-              </p>
-            </Card>
-
-            <Card className="text-center">
-              <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-navy-800 mb-3">Fast Turnaround</h3>
-              <p className="text-gray-600">
-                Efficient project completion without sacrificing quality. We respect your time and schedule.
-              </p>
-            </Card>
+            ))}
           </div>
         </Container>
       </section>
 
       {/* Our Process */}
-      <section className="py-20 bg-white">
+      <section className="section bg-primer">
         <Container>
-          <SectionHeading
-            title="Our Painting Process"
-            subtitle="A proven approach that delivers consistent, beautiful results"
-          />
-
-          <div className="grid md:grid-cols-5 gap-4">
-            {[
-              { step: 1, title: 'Free Estimate', desc: 'We visit your property and provide a detailed, no-obligation quote.' },
-              { step: 2, title: 'Color Selection', desc: 'Our team helps you choose perfect colors for your space.' },
-              { step: 3, title: 'Preparation', desc: 'Thorough surface prep ensures paint adhesion and longevity.' },
-              { step: 4, title: 'Expert Painting', desc: 'Our skilled painters apply premium paints with precision.' },
-              { step: 5, title: 'Final Inspection', desc: 'We walk through together to ensure your complete satisfaction.' },
-            ].map((item) => (
-              <div key={item.step} className="text-center">
-                <div className="w-12 h-12 bg-teal-500 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">
+          <h2>Our Painting Process</h2>
+          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-12">
+            {processSteps.map((item) => (
+              <li key={item.step} className={item.step === 5 ? 'sm:col-span-2 lg:col-span-1' : undefined}>
+                <p className="text-4xl font-extrabold" aria-hidden="true">
                   {item.step}
-                </div>
-                <h3 className="font-bold text-navy-800 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600">{item.desc}</p>
-              </div>
+                </p>
+                <h3 className="mt-3">{item.title}</h3>
+                <p className="mt-2 text-ink-soft">{item.desc}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-[#fff6ec]">
+      <section className="section bg-white">
         <Container>
-          <PaintChipFAQ
-            faqs={servicesPageFAQs}
-            heading="Painting services FAQs"
-            subheading="Common questions from Jacksonville homeowners and businesses before booking."
-          />
+          <h2>Painting services FAQs</h2>
+          <p className="lead mt-4">Common questions from Jacksonville homeowners and businesses before booking.</p>
+          <FaqList faqs={servicesPageFAQs} className="mt-10 max-w-[860px]" />
         </Container>
       </section>
 

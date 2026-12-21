@@ -4,8 +4,10 @@ interface BrushDividerProps {
   className?: string;
 }
 
+// Not rendered anywhere since the redesign: decorative dividers between
+// sections were removed. The file is kept so it can be restored if wanted.
 export default function BrushDivider({
-  color = '#ea711e',
+  color = 'currentColor',
   flip = false,
   className = '',
 }: BrushDividerProps) {
@@ -24,11 +26,7 @@ export default function BrushDivider({
         <path
           d="M0 22 C 100 4, 200 36, 320 18 S 540 6, 660 24 S 880 38, 1000 16 S 1180 30, 1200 22 L 1200 40 L 0 40 Z"
           fill={color}
-          opacity="0.92"
         />
-        <circle cx="180" cy="14" r="2.4" fill={color} opacity="0.6" />
-        <circle cx="540" cy="10" r="1.8" fill={color} opacity="0.5" />
-        <circle cx="900" cy="13" r="2.2" fill={color} opacity="0.55" />
       </svg>
     </div>
   );

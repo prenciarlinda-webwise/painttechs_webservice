@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { Hero, Services, Stats, About, ServiceAreas, Testimonials, HomeFAQ, PricingSnapshot } from '@/components/sections';
+import { Hero, BeforeAfter, Services, About, ServiceAreas, Testimonials, HomeFAQ, PricingSnapshot } from '@/components/sections';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
 import RelatedArticles from '@/components/sections/RelatedArticles';
 import JsonLd from '@/components/seo/JsonLd';
@@ -112,10 +112,10 @@ export default function HomePage() {
       {/* Page Content */}
       <Hero
         title="Jacksonville Painters - Professional House Painters Near You"
-        subtitle="Looking for reliable painters near me? Paint-Techs LLC delivers expert interior, exterior, and cabinet painting services throughout Jacksonville, FL. Licensed, insured, and 5-star rated."
+        subtitle="Looking for reliable painters near me? Paint-Techs LLC delivers expert interior, exterior, and cabinet painting services throughout Jacksonville, FL. Licensed, insured, and 5-star rated. Open 7 days a week."
       />
+      <BeforeAfter />
       <Services />
-      <Stats />
       <Testimonials />
       <About />
       <PricingSnapshot />
@@ -125,7 +125,7 @@ export default function HomePage() {
         slugs={['house-painting-cost', 'best-exterior-paint-humid-climate', 'how-to-choose-a-painting-contractor']}
         title="Painting tips and cost guides"
         subtitle="Helpful reading from the Paint-Techs team, from pricing to picking the right paint."
-        background="bg-white"
+        background="bg-primer"
       />
       <WhatsAppCTA />
     </>

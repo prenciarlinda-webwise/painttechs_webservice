@@ -1,12 +1,13 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { Container, SectionHeading, Card } from '@/components/ui';
+import { Container, PageHero } from '@/components/ui';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
+import BlogPostTile from '@/components/features/BlogPostTile';
+import { getTileImage } from '@/components/features/blogImages';
 import JsonLd from '@/components/seo/JsonLd';
 import { generateMetadata } from '@/lib/metadata';
 import { generateBlogListSchema, generateBreadcrumbSchema } from '@/lib/schema';
-import { blogPosts, getBlogCategories } from '@/data/blog-posts';
+import { blogPosts } from '@/data/blog-posts';
 import { BUSINESS_INFO } from '@/lib/constants';
 
 export const metadata: Metadata = generateMetadata({
@@ -16,13 +17,23 @@ export const metadata: Metadata = generateMetadata({
 });
 
 export default function BlogPage() {
-  const categories = getBlogCategories();
   const blogSchemaData = blogPosts.map((post) => ({
     title: post.title,
     slug: post.slug,
     excerpt: post.excerpt,
     publishedAt: post.publishedAt,
   }));
+
+  const sortedPosts = [...blogPosts].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+
+  // Posts with a usable photo are shown as photo tiles, three to a row. The
+  // grid only takes full rows; anything left over joins the text list below.
+  const withPhoto = sortedPosts.filter((post) => getTileImage(post.featuredImage));
+  const photoPosts = withPhoto.slice(0, Math.floor(withPhoto.length / 3) * 3);
+  const textPosts = sortedPosts.filter((post) => !photoPosts.includes(post));
+  const oddPhotoCount = photoPosts.length % 2 === 1;
 
   return (
     <>
@@ -35,99 +46,48 @@ export default function BlogPage() {
       />
       <Breadcrumbs items={[{ label: 'Blog' }]} />
 
-      {/* Hero Section */}
-      <section className="py-16 bg-gradient-to-br from-navy-800 to-navy-900 text-white">
-        <Container>
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Painting Tips & <span className="text-teal-400">Expert Advice</span>
-            </h1>
-            <p className="text-xl text-gray-300 leading-relaxed">
-              Helpful guides, tips, and insights from our professional painting team. Learn how to get the best results for your home painting projects.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        title="Painting Tips & Expert Advice"
+        description="Helpful guides, tips, and insights from our professional painting team. Learn how to get the best results for your home painting projects."
+      />
 
-      {/* Category Filter */}
-      <section className="py-8 bg-gray-50 border-b">
-        <Container>
-          <div className="flex flex-wrap gap-3">
-            <span className="text-gray-600 font-medium py-2">Categories:</span>
-            <button className="px-4 py-2 bg-teal-500 text-white rounded-full font-medium">
-              All
-            </button>
-            {categories.map((category) => (
-              <button
-                key={category}
-                className="px-4 py-2 bg-white text-gray-700 rounded-full font-medium hover:bg-teal-50 hover:text-teal-600 transition-colors"
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {/* Blog posts with photos */}
+      {photoPosts.length > 0 && (
+        <section className="section bg-white">
+          <Container>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+              {photoPosts.map((post, index) => (
+                <div
+                  key={post.id}
+                  className={oddPhotoCount && index === photoPosts.length - 1 ? 'sm:max-lg:col-span-2' : undefined}
+                >
+                  <BlogPostTile post={post} as="h2" />
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
-      {/* Blog Posts Grid */}
-      <section className="py-20 bg-white">
-        <Container>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[...blogPosts].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()).map((post) => (
-              <Link key={post.id} href={`/blog/${post.slug}`}>
-                <Card className="h-full group cursor-pointer">
-                  <span className="inline-block bg-teal-50 text-teal-600 text-xs font-medium px-3 py-1 rounded-full mb-4">
-                    {post.category}
-                  </span>
+      {/* Remaining posts as plain text */}
+      {textPosts.length > 0 && (
+        <section className={`section ${photoPosts.length > 0 ? 'bg-primer' : 'bg-white'}`}>
+          <Container>
+            <div className="sm:columns-2 lg:columns-3 gap-x-8">
+              {textPosts.map((post) => (
+                <div key={post.id} className="break-inside-avoid mb-12">
+                  <BlogPostTile post={{ ...post, featuredImage: undefined }} as="h2" />
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
-                  <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-                    <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                    <span>•</span>
-                    <span>{post.readingTime}</span>
-                  </div>
-
-                  <h2 className="text-xl font-bold text-navy-800 mb-3 group-hover:text-teal-600 transition-colors line-clamp-2">
-                    {post.title}
-                  </h2>
-
-                  <p className="text-gray-600 mb-4 line-clamp-3">
-                    {post.excerpt}
-                  </p>
-
-                  <span className="inline-flex items-center text-teal-500 font-semibold group-hover:gap-2 transition-all">
-                    Read More
-                    <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </span>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Newsletter/CTA */}
-      <section className="py-16 bg-gray-50">
-        <Container>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold text-navy-800 mb-4">
-              Need Professional Painting Help?
-            </h2>
-            <p className="text-gray-600 mb-6">
-              While our blog provides helpful DIY tips, some projects are best left to professionals. Contact Paint-Techs for expert painting services in Jacksonville.
-            </p>
-            <a
-              href="/contact"
-              className="inline-flex items-center justify-center px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-lg transition-colors"
-            >
-              Get a Free Quote
-            </a>
-          </div>
-        </Container>
-      </section>
-
-      <WhatsAppCTA variant="compact" />
+      <WhatsAppCTA
+        title="Need Professional Painting Help?"
+        subtitle="While our blog provides helpful DIY tips, some projects are best left to professionals. Contact Paint-Techs for expert painting services in Jacksonville."
+      />
     </>
   );
 }

@@ -6,21 +6,18 @@ interface ContainerProps {
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
 }
 
-export default function Container({
-  children,
-  className = '',
-  size = 'lg',
-}: ContainerProps) {
+// Content width is 1200px; the extra 64px is the side padding.
+export default function Container({ children, className = '', size = 'lg' }: ContainerProps) {
   const sizeClasses = {
     sm: 'max-w-3xl',
     md: 'max-w-5xl',
-    lg: 'max-w-7xl',
-    xl: 'max-w-[1400px]',
+    lg: 'max-w-[1264px]',
+    xl: 'max-w-[1264px]',
     full: 'max-w-full',
   };
 
   return (
-    <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${sizeClasses[size]} ${className}`}>
+    <div className={`mx-auto w-full px-5 sm:px-8 ${sizeClasses[size]} ${className}`}>
       {children}
     </div>
   );

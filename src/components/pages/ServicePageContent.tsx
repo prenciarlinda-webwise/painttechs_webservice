@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation';
-import { Container, SectionHeading, Card, Button } from '@/components/ui';
+import Image from 'next/image';
+import { Container, Button, PageHero, CropImage, FaqList } from '@/components/ui';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
 import PricingSnapshot from '@/components/sections/PricingSnapshot';
 import RelatedArticles from '@/components/sections/RelatedArticles';
 import JsonLd from '@/components/seo/JsonLd';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
-import StillLookingPopup from '@/components/features/StillLookingPopup';
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from '@/lib/schema';
 import { servicesData, getServiceBySlug } from '@/data/services';
 import { BUSINESS_INFO, SERVICE_AREAS } from '@/lib/constants';
@@ -126,6 +126,102 @@ const SERVICE_AEO: Record<string, { question: string; answer: string }> = {
   },
 };
 
+// A second real job photo per service, shown bright under the hero. The
+// cabinet page shows its before/after collage as two cropped frames instead.
+const SERVICE_BODY_PHOTO: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  'interior-painting': {
+    src: '/images/interior-dining-room-gray-walls-chair-rail.webp',
+    alt: 'Dining room with gray walls, white chair rail and trim',
+    width: 1600,
+    height: 1200,
+  },
+  'exterior-painting': {
+    src: '/images/exterior-stucco-home-dark-trim-hedges.webp',
+    alt: 'Stucco home with dark trim and hedges',
+    width: 1024,
+    height: 768,
+  },
+  'commercial-painting': {
+    src: '/images/commercial-painting-services-retail-space.webp',
+    alt: 'Commercial retail renovation completed Jacksonville FL',
+    width: 1000,
+    height: 750,
+  },
+  'pool-deck-painting-staining': {
+    src: '/images/exterior-poolside-home-white-stucco.webp',
+    alt: 'White stucco home seen from the pool deck',
+    width: 1024,
+    height: 768,
+  },
+};
+
+// The cabinet service image is a white-canvas collage holding a before and an
+// after photo, so it is never used as a hero background.
+const CABINET_COLLAGE = '/images/cabinet-painting-before-after-nocatee-before-after.webp';
+
+// Renders `**bold**` runs inside a line of the long description.
+function renderInline(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
+}
+
+// The long description is light markdown: `## ` headings, `- ` bullets,
+// `**Label:**` lines and plain paragraphs, separated by blank lines.
+function renderLongDescription(longDescription: string) {
+  return longDescription.split('\n\n').map((block, blockIndex) => {
+    if (block.startsWith('## ')) {
+      return <h2 key={blockIndex}>{block.replace('## ', '')}</h2>;
+    }
+
+    const nodes: React.ReactNode[] = [];
+    let bullets: string[] = [];
+    let text: string[] = [];
+    const flush = (key: string) => {
+      if (text.length) {
+        nodes.push(<p key={`p-${key}`}>{renderInline(text.join(' '))}</p>);
+        text = [];
+      }
+      if (bullets.length) {
+        nodes.push(
+          <ul key={`ul-${key}`}>
+            {bullets.map((item, i) => (
+              <li key={i}>{renderInline(item)}</li>
+            ))}
+          </ul>
+        );
+        bullets = [];
+      }
+    };
+
+    block.split('\n').forEach((line, lineIndex) => {
+      if (line.startsWith('- ')) {
+        if (text.length) flush(`${lineIndex}t`);
+        bullets.push(line.slice(2));
+      } else if (line.trim()) {
+        if (bullets.length) flush(`${lineIndex}b`);
+        if (line.startsWith('**')) {
+          flush(`${lineIndex}h`);
+          nodes.push(<p key={`l-${lineIndex}`}>{renderInline(line)}</p>);
+        } else {
+          text.push(line);
+        }
+      }
+    });
+    flush('end');
+
+    return <div key={blockIndex}>{nodes}</div>;
+  });
+}
+
+// Lays process steps on a 6-column track so no row is left with a hole:
+// rows of three, with a trailing pair or single step widened to fill the row.
+function processSpan(index: number, total: number) {
+  const rest = total % 3;
+  const inLastRow = rest !== 0 && index >= total - rest;
+  const lg = inLastRow ? (rest === 2 ? 'lg:col-span-3' : 'lg:col-span-6') : 'lg:col-span-2';
+  const sm = total % 2 === 1 && index === total - 1 ? 'sm:col-span-2' : '';
+  return `${lg} ${sm}`.trim();
+}
+
 interface ServicePageContentProps {
   slug: string;
 }
@@ -136,6 +232,10 @@ export default function ServicePageContent({ slug }: ServicePageContentProps) {
   if (!service) {
     notFound();
   }
+
+  const serviceNameLower = service.name.toLowerCase();
+  const isCollage = service.image === CABINET_COLLAGE;
+  const bodyPhoto = SERVICE_BODY_PHOTO[slug];
 
   return (
     <>
@@ -162,286 +262,188 @@ export default function ServicePageContent({ slug }: ServicePageContentProps) {
         ]}
       />
 
-      {/* Hero Section */}
-      <section className="py-16 bg-gradient-to-br from-navy-800 to-navy-900 text-white">
+      <PageHero
+        title={service.heroTitle}
+        description={service.heroSubtitle}
+        image={isCollage ? undefined : { src: service.image, alt: service.imageAlt }}
+      >
+        <QuoteFormButton
+          variant="primary"
+          size="lg"
+          title={`Request a free ${serviceNameLower} quote`}
+          promoTag={`service-hero-${slug}`}
+        >
+          Get Free Quote
+        </QuoteFormButton>
+        <Button href={`tel:${BUSINESS_INFO.phoneRaw}`} variant="white" size="lg" external>
+          Call {BUSINESS_INFO.phone}
+        </Button>
+      </PageHero>
+
+      {/* Overview: text beside a bright job photo */}
+      <section className="section bg-white">
         <Container>
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              {service.heroTitle}
-            </h1>
-            <p className="text-xl text-gray-300 leading-relaxed mb-8">
-              {service.heroSubtitle}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <QuoteFormButton
-                variant="primary"
-                size="lg"
-                title={`Request a free ${service.name.toLowerCase()} quote`}
-                promoTag={`service-hero-${slug}`}
-              >
-                Get Free Quote
-              </QuoteFormButton>
-              <Button href={`tel:${BUSINESS_INFO.phoneRaw}`} variant="white" size="lg" external>
-                Call {BUSINESS_INFO.phone}
-              </Button>
+          <div className="grid lg:grid-cols-12 gap-x-12 gap-y-12">
+            <div className="lg:col-span-7">
+              <div className="prose max-w-[70ch]">
+                {/* Direct answer summary for AI Overviews */}
+                <p className="text-xl">{service.description}</p>
+
+                {/* AEO answer block: high-intent "best/top-rated {service} in
+                    Jacksonville" question, cited verbatim by AI engines. */}
+                {SERVICE_AEO[slug] && (
+                  <>
+                    <h2>{SERVICE_AEO[slug].question}</h2>
+                    <p>{SERVICE_AEO[slug].answer}</p>
+                  </>
+                )}
+
+                <h2>About our {serviceNameLower} services</h2>
+                {renderLongDescription(service.longDescription)}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 order-first lg:order-none">
+              <div className="lg:sticky lg:top-24">
+                {isCollage ? (
+                  <div className="grid grid-cols-2 gap-4">
+                    <figure>
+                      <CropImage
+                        src={service.image}
+                        alt={`${service.imageAlt} - before`}
+                        sourceWidth={1024}
+                        sourceHeight={1024}
+                        crop={{ x: 15, y: 268, width: 489, height: 576 }}
+                        sizes="(min-width: 1024px) 520px, 100vw"
+                      />
+                      <figcaption className="mt-3 text-sm font-semibold">Before</figcaption>
+                    </figure>
+                    <figure>
+                      <CropImage
+                        src={service.image}
+                        alt={`${service.imageAlt} - after`}
+                        sourceWidth={1024}
+                        sourceHeight={1024}
+                        crop={{ x: 520, y: 224, width: 489, height: 576 }}
+                        sizes="(min-width: 1024px) 520px, 100vw"
+                      />
+                      <figcaption className="mt-3 text-sm font-semibold">After</figcaption>
+                    </figure>
+                  </div>
+                ) : (
+                  bodyPhoto && (
+                    <Image
+                      src={bodyPhoto.src}
+                      alt={bodyPhoto.alt}
+                      width={bodyPhoto.width}
+                      height={bodyPhoto.height}
+                      sizes="(min-width: 1024px) 480px, 100vw"
+                      className="w-full aspect-[4/3] lg:aspect-[4/5] object-cover"
+                    />
+                  )
+                )}
+              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Main Content */}
-      <section className="py-20 bg-white">
+      {/* Benefits */}
+      <section className="section bg-primer">
         <Container>
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Main Content */}
-            <div className="lg:col-span-2">
-              {/* Direct Answer Summary for AI Overviews */}
-              <div className="bg-teal-50 border border-teal-200 rounded-lg p-6 mb-8">
-                <p className="text-gray-700 leading-relaxed">
-                  {service.description}
+          <h2 className="max-w-[24ch]">Benefits of our {serviceNameLower} services</h2>
+          <ul className="list-square mt-10 grid sm:grid-cols-2 gap-x-16 gap-y-4 max-w-[1000px]">
+            {service.benefits.map((benefit, index) => (
+              <li key={index}>{benefit}</li>
+            ))}
+          </ul>
+          {slug === 'commercial-painting' && (
+            <p className="mt-10 text-sm text-ink-soft max-w-[70ch]">
+              Our commercial spray crews follow{' '}
+              <a
+                href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.107"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link"
+              >
+                OSHA&apos;s spray finishing safety standard
+              </a>{' '}
+              (29 CFR 1910.107) for ventilation and fire safety on every job.
+            </p>
+          )}
+          {slug === 'pool-deck-painting-staining' && (
+            <p className="mt-10 text-sm text-ink-soft max-w-[70ch]">
+              Our slip-resistant deck coatings are formulated to meet the deck
+              surface standards outlined in the{' '}
+              <a
+                href="https://www.cdc.gov/model-aquatic-health-code/php/our-work/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link"
+              >
+                CDC&apos;s Model Aquatic Health Code
+              </a>{' '}
+              for pool deck slip resistance.
+            </p>
+          )}
+        </Container>
+      </section>
+
+      {/* Process */}
+      <section className="section bg-white">
+        <Container>
+          <h2 className="max-w-[24ch]">Our {serviceNameLower} process</h2>
+          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-6 gap-x-10 gap-y-12">
+            {service.process.map((step, index) => (
+              <li key={step.step} className={processSpan(index, service.process.length)}>
+                <p className="text-4xl font-extrabold" aria-hidden="true">
+                  {step.step}
                 </p>
-              </div>
+                <h3 className="mt-3">{step.title}</h3>
+                <p className="mt-2 text-ink-soft max-w-[48ch]">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
 
-              {/* AEO answer block — high-intent "best/top-rated {service} in
-                  Jacksonville" question, cited verbatim by AI engines. */}
-              {SERVICE_AEO[slug] && (
-                <div className="mb-10">
-                  <h2 className="text-2xl font-bold text-navy-800 mb-3">
-                    {SERVICE_AEO[slug].question}
-                  </h2>
-                  <p className="text-lg text-gray-700 leading-relaxed bg-orange-50/60 border-l-4 border-orange-400 rounded-r-2xl pl-5 py-4">
-                    {SERVICE_AEO[slug].answer}
-                  </p>
-                </div>
-              )}
+      {/* FAQs */}
+      <section className="section bg-primer">
+        <Container>
+          <h2>Frequently asked questions</h2>
+          <FaqList faqs={service.faqs} className="mt-10 max-w-[860px]" />
+        </Container>
+      </section>
 
-              <div className="prose prose-gray max-w-none prose-headings:text-navy-800 prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4 prose-strong:text-navy-700">
-                <h2>About our {service.name.toLowerCase()} services</h2>
-                {service.longDescription.split('\n\n').map((paragraph, index) => {
-                  // Handle H2 headers
-                  if (paragraph.startsWith('## ')) {
-                    return <h2 key={index}>{paragraph.replace('## ', '')}</h2>;
-                  }
-                  // Handle bold text and list items
-                  const processedText = paragraph
-                    .split('\n')
-                    .map((line, lineIndex) => {
-                      // List items starting with **text:**
-                      if (line.startsWith('**') && line.includes(':**')) {
-                        const parts = line.match(/^\*\*(.+?):\*\*\s*(.*)$/);
-                        if (parts) {
-                          return (
-                            <div key={lineIndex} className="mb-3">
-                              <strong className="text-navy-700">{parts[1]}:</strong>{' '}
-                              <span className="text-gray-600">{parts[2]}</span>
-                            </div>
-                          );
-                        }
-                      }
-                      // Bullet list items
-                      if (line.startsWith('- ')) {
-                        return (
-                          <li key={lineIndex} className="text-gray-600 ml-4">
-                            {line.replace('- ', '').replace(/\*\*(.+?)\*\*/g, '$1')}
-                          </li>
-                        );
-                      }
-                      // Regular line
-                      return line ? <span key={lineIndex}>{line} </span> : null;
-                    });
-                  return <div key={index} className="mb-4">{processedText}</div>;
-                })}
-              </div>
+      {/* Areas we serve and the other services */}
+      <section className="section bg-white">
+        <Container>
+          <h2>{service.name} service areas</h2>
+          <p className="lead mt-4">
+            Paint-Techs LLC provides professional {serviceNameLower} services throughout Jacksonville and Northeast Florida. We serve homeowners in these communities:
+          </p>
+          <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
+            {SERVICE_AREAS.map((area) => (
+              <li key={area.slug}>
+                <Link href={`/${area.slug}-house-painters`} title={`${area.name} Painters`} className="link">
+                  {area.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-              {/* Benefits */}
-              <div className="mt-12">
-                <h2 className="text-2xl font-bold text-navy-800 mb-6">
-                  Benefits of our {service.name.toLowerCase()} services
-                </h2>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {service.benefits.map((benefit, index) => (
-                    <div
-                      key={index}
-                      className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg"
-                    >
-                      <svg className="w-6 h-6 text-teal-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span className="text-gray-700">{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-                {slug === 'commercial-painting' && (
-                  <p className="mt-6 text-sm text-gray-500">
-                    Our commercial spray crews follow{' '}
-                    <a
-                      href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.107"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-teal-600 hover:underline"
-                    >
-                      OSHA&apos;s spray finishing safety standard
-                    </a>{' '}
-                    (29 CFR 1910.107) for ventilation and fire safety on every job.
-                  </p>
-                )}
-                {slug === 'pool-deck-painting-staining' && (
-                  <p className="mt-6 text-sm text-gray-500">
-                    Our slip-resistant deck coatings are formulated to meet the deck
-                    surface standards outlined in the{' '}
-                    <a
-                      href="https://www.cdc.gov/model-aquatic-health-code/php/our-work/index.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-teal-600 hover:underline"
-                    >
-                      CDC&apos;s Model Aquatic Health Code
-                    </a>{' '}
-                    for pool deck slip resistance.
-                  </p>
-                )}
-              </div>
-
-              {/* Process */}
-              <div className="mt-12">
-                <h2 className="text-2xl font-bold text-navy-800 mb-6">
-                  Our {service.name.toLowerCase()} process
-                </h2>
-                <div className="space-y-6">
-                  {service.process.map((step) => (
-                    <div key={step.step} className="flex gap-4">
-                      <div className="w-10 h-10 bg-teal-500 text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">
-                        {step.step}
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-navy-800 mb-1">{step.title}</h3>
-                        <p className="text-gray-600">{step.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* FAQs */}
-              <div className="mt-12">
-                <h2 className="text-2xl font-bold text-navy-800 mb-6">
-                  Frequently asked questions
-                </h2>
-                <div className="space-y-4">
-                  {service.faqs.map((faq, index) => (
-                    <Card key={index} className="border border-gray-200" hover={false}>
-                      <h3 className="font-bold text-navy-800 mb-2">{faq.question}</h3>
-                      <p className="text-gray-600">{faq.answer}</p>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-
-              {/* Areas We Serve */}
-              <div className="mt-12">
-                <h2 className="text-2xl font-bold text-navy-800 mb-6">
-                  {service.name} service areas
-                </h2>
-                <p className="text-gray-600 mb-6">
-                  Paint-Techs LLC provides professional {service.name.toLowerCase()} services throughout Jacksonville and Northeast Florida. We serve homeowners in these communities:
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  {SERVICE_AREAS.map((area) => (
-                    <Link
-                      key={area.slug}
-                      href={`/${area.slug}-house-painters`}
-                      title={`${area.name} Painters`}
-                      className="px-4 py-2 bg-gray-100 hover:bg-teal-50 text-gray-700 hover:text-teal-600 rounded-full transition-colors text-sm"
-                    >
-                      {area.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="sticky top-24 space-y-6">
-                {/* CTA Card (sidebar uses styled p, not heading — sidebar is chrome) */}
-                <Card className="bg-gradient-to-br from-teal-500 to-teal-600 text-white border-0">
-                  <p className="text-xl font-bold mb-4">Ready to get started?</p>
-                  <p className="text-teal-100 mb-6">
-                    Request a free, no-obligation estimate on your {service.name.toLowerCase()} project.
-                  </p>
-                  <QuoteFormButton
-                    variant="white"
-                    className="w-full mb-3"
-                    title={`Request a free ${service.name.toLowerCase()} quote`}
-                    promoTag={`service-sidebar-${slug}`}
-                  >
-                    Get Free Quote
-                  </QuoteFormButton>
-                  <Button
-                    href={`tel:${BUSINESS_INFO.phoneRaw}`}
-                    variant="outline"
-                    className="w-full border-white text-white hover:bg-white hover:text-teal-600"
-                    external
-                  >
-                    Call {BUSINESS_INFO.phone}
-                  </Button>
-                </Card>
-
-                {/* Other Services (sidebar — chrome, no heading tag) */}
-                <Card>
-                  <p className="font-bold text-navy-800 mb-4">Our other services</p>
-                  <ul className="space-y-3">
-                    {servicesData
-                      .filter((s) => s.slug !== slug)
-                      .map((s) => (
-                        <li key={s.id}>
-                          <a
-                            href={`/${s.slug}`}
-                            className="flex items-center gap-2 text-gray-600 hover:text-teal-600 transition-colors"
-                          >
-                            <svg className="w-4 h-4 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                            </svg>
-                            {s.name}
-                          </a>
-                        </li>
-                      ))}
-                  </ul>
-                </Card>
-
-                {/* Trust Badges (sidebar — chrome, no heading tag) */}
-                <Card className="bg-gray-50 border border-gray-200" hover={false}>
-                  <p className="font-bold text-navy-800 mb-4">Why choose us</p>
-                  <ul className="space-y-3">
-                    <li className="flex items-center gap-2 text-sm text-gray-600">
-                      <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Licensed & Insured
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-gray-600">
-                      <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Premium Paints
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-gray-600">
-                      <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      5-Star Rated
-                    </li>
-                    <li className="flex items-center gap-2 text-sm text-gray-600">
-                      <svg className="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      Free Estimates
-                    </li>
-                  </ul>
-                </Card>
-              </div>
-            </div>
-          </div>
+          <p className="mt-14 font-bold">Our other services</p>
+          <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-3">
+            {servicesData
+              .filter((s) => s.slug !== slug)
+              .map((s) => (
+                <li key={s.id}>
+                  <a href={`/${s.slug}`} className="link">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+          </ul>
         </Container>
       </section>
 
@@ -456,7 +458,7 @@ export default function ServicePageContent({ slug }: ServicePageContentProps) {
 
       <RelatedArticles
         slugs={SERVICE_RELATED_POSTS[slug] ?? DEFAULT_RELATED_POSTS}
-        subtitle={`Helpful reading from the Paint-Techs team before your ${service.name.toLowerCase()} project.`}
+        subtitle={`Helpful reading from the Paint-Techs team before your ${serviceNameLower} project.`}
       />
 
       <WhatsAppCTA
@@ -464,8 +466,6 @@ export default function ServicePageContent({ slug }: ServicePageContentProps) {
         subtitle="Contact Paint-Techs LLC today. We'll provide a detailed quote and answer all your questions."
         message={`Hi! I'm interested in ${service.name} services. Can I get a free quote?`}
       />
-
-      <StillLookingPopup promoTag={`still-looking-${slug}`} />
     </>
   );
 }

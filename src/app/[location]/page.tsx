@@ -1,15 +1,13 @@
 import { Metadata } from 'next';
+import { Fragment, ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Container, Card, Button } from '@/components/ui';
+import { Container, Button, PageHero } from '@/components/ui';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
-import BrushDivider from '@/components/seo/BrushDivider';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
 import QuickQuoteForm from '@/components/features/QuickQuoteForm';
 import PaintChipFAQ from '@/components/features/PaintChipFAQ';
-import TrustBadgeRow from '@/components/features/TrustBadgeRow';
 import StickyMobileCallBar from '@/components/features/StickyMobileCallBar';
-import StillLookingPopup from '@/components/features/StillLookingPopup';
 import GoogleReviewsEmbed from '@/components/features/GoogleReviewsEmbed';
 import ServiceInLocation from '@/components/sections/ServiceInLocation';
 import WhyHireSection from '@/components/sections/WhyHireSection';
@@ -24,7 +22,71 @@ import {
 } from '@/lib/schema';
 import { locationsData, getLocationBySlug } from '@/data/locations';
 import { getSortedTestimonials } from '@/data/testimonials';
-import { SERVICES, BUSINESS_INFO, getPhoneLink } from '@/lib/constants';
+import { BUSINESS_INFO, getPhoneLink } from '@/lib/constants';
+
+// Renders **bold** runs inside a line of the long description.
+function renderInline(text: string): ReactNode[] {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>
+  );
+}
+
+// The long description is light markdown: "## " headings, "- " list lines,
+// "**Label:** text" lines and plain paragraphs, with blank lines between blocks.
+function renderLongDescription(text: string): ReactNode[] {
+  return text.split('\n\n').map((block, blockIndex) => {
+    if (block.startsWith('## ')) {
+      return (
+        <h2
+          key={blockIndex}
+          className="mt-12 mb-4 text-[length:clamp(1.6rem,1vw_+_1.35rem,2rem)] leading-[1.15]"
+        >
+          {block.replace('## ', '')}
+        </h2>
+      );
+    }
+
+    const nodes: ReactNode[] = [];
+    let listItems: string[] = [];
+    const flushList = () => {
+      if (listItems.length === 0) return;
+      nodes.push(
+        <ul key={`list-${nodes.length}`} className="list-square space-y-2 mb-5">
+          {listItems.map((item, i) => (
+            <li key={i}>{renderInline(item)}</li>
+          ))}
+        </ul>
+      );
+      listItems = [];
+    };
+
+    block.split('\n').forEach((line) => {
+      if (!line) return;
+      if (line.startsWith('- ')) {
+        listItems.push(line.replace('- ', ''));
+        return;
+      }
+      flushList();
+      const labelled = line.startsWith('**') && line.includes(':**') ? line.match(/^\*\*(.+?):\*\*\s*(.*)$/) : null;
+      if (labelled) {
+        nodes.push(
+          <p key={`line-${nodes.length}`} className="mb-5">
+            <strong>{labelled[1]}.</strong> {labelled[2]}
+          </p>
+        );
+        return;
+      }
+      nodes.push(
+        <p key={`line-${nodes.length}`} className="mb-5">
+          {line}
+        </p>
+      );
+    });
+    flushList();
+
+    return <Fragment key={blockIndex}>{nodes}</Fragment>;
+  });
+}
 
 interface LocationPageProps {
   params: Promise<{ location: string }>;
@@ -140,168 +202,52 @@ export default async function LocationPage({ params }: LocationPageProps) {
         ]}
       />
 
-      {/* Hero - paint-drips vibe, orange + blue + pastel */}
-      <section className="relative overflow-hidden bg-[#fff6ec]">
-        <span aria-hidden className="absolute top-10 left-12 text-orange-300 text-3xl tracking-widest select-none">· *  ·</span>
-        <span aria-hidden className="absolute bottom-24 right-16 text-orange-300/70 text-2xl tracking-widest select-none">· · *</span>
+      <PageHero
+        title={<>Painters in {heroAccent}</>}
+        description={<p>{heroSubtitle}</p>}
+        image={{
+          src: locationData.heroImage || '/images/hero-painting-jacksonville-fl-1.webp',
+          alt: `${locationData.name} painters - Paint-Techs LLC`,
+        }}
+      >
+        <Button href="#quote" variant="primary" size="lg">
+          Get a free quote
+        </Button>
+        <Button href={getPhoneLink()} variant="white" size="lg" external>
+          Call {BUSINESS_INFO.phone}
+        </Button>
+      </PageHero>
 
+      {/* Direct answer, long description and the quote form.
+          On phones the form sits between the answer and the long copy. */}
+      <section className="section bg-white">
         <Container>
-          <div className="grid lg:grid-cols-2 gap-12 py-16 md:py-20 items-center">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-orange-700 mb-3">
-                Serving {locationData.county}
-              </p>
-              <h1 className="text-4xl md:text-5xl font-bold text-navy-800 leading-tight mb-2">
-                Painters in <span className="text-orange-600">{heroAccent}</span>
-              </h1>
-              <p className="text-lg text-gray-700 leading-relaxed mb-6 max-w-xl mt-3">
-                {heroSubtitle}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-                <Button href={getPhoneLink()} variant="primary" size="lg" external>
-                  Call {BUSINESS_INFO.phone}
-                </Button>
-                <span className="text-sm text-navy-700/80">or fill the form →</span>
+          <div className="grid lg:grid-cols-12 gap-x-8 gap-y-12">
+            {aeoAnswer && (
+              <div className="lg:col-span-7">
+                <h2>{aeoAnswer.question}</h2>
+                <p className="mt-6 text-lg">{aeoAnswer.answer}</p>
               </div>
+            )}
 
-              {locationData.driveTimeFromHQ && (
-                <p className="text-sm text-navy-700/80">
-                  <span className="font-semibold text-navy-800">From our Jacksonville office:</span> {locationData.driveTimeFromHQ}
-                </p>
-              )}
-            </div>
-
-            <div className="lg:justify-self-end w-full">
-              <QuickQuoteForm locationName={locationData.name} promoTag={`${locationData.slug}-hero`} />
-            </div>
-          </div>
-        </Container>
-
-        <Container>
-          <div className="pb-10">
-            <TrustBadgeRow />
-            <div className="mt-6 flex justify-center gap-1 opacity-90">
-              {['#fde2c7', '#dbeafe', '#fff1de', '#e5edf5', '#fff6ec'].map((c) => (
-                <span key={c} className="h-2 w-12 md:w-16 rounded-full" style={{ background: c }} />
-              ))}
-            </div>
-          </div>
-        </Container>
-
-        <BrushDivider color="#ffffff" />
-      </section>
-
-      {/* AEO snippet block — moved to the top so the highest-intent question gets prime real estate */}
-      {aeoAnswer && (
-        <section className="py-16 bg-white">
-          <Container>
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold text-navy-800 mb-4">
-                {aeoAnswer.question}
-              </h2>
-              <p className="text-lg text-gray-700 leading-relaxed bg-orange-50/60 border-l-4 border-orange-400 rounded-r-2xl pl-5 py-4">
-                {aeoAnswer.answer}
-              </p>
-            </div>
-          </Container>
-        </section>
-      )}
-
-      {/* About this area — longDescription on left, sticky services + CTA on right */}
-      <section className="py-16 bg-white">
-        <Container>
-          <div className="grid lg:grid-cols-3 gap-10 items-start">
-            <div className="lg:col-span-2">
-              <div className="prose prose-gray max-w-none prose-headings:text-navy-800 prose-h2:text-2xl prose-h2:font-bold prose-h2:mt-8 prose-h2:mb-4 prose-strong:text-navy-700 prose-li:text-gray-600">
-                {locationData.longDescription.split('\n\n').map((paragraph, index) => {
-                  if (paragraph.startsWith('## ')) {
-                    return <h2 key={index}>{paragraph.replace('## ', '')}</h2>;
-                  }
-                  const processedText = paragraph
-                    .split('\n')
-                    .map((line, lineIndex) => {
-                      if (line.startsWith('**') && line.includes(':**')) {
-                        const parts = line.match(/^\*\*(.+?):\*\*\s*(.*)$/);
-                        if (parts) {
-                          return (
-                            <div key={lineIndex} className="mb-3">
-                              <strong className="text-navy-700">{parts[1]}.</strong>{' '}
-                              <span className="text-gray-600">{parts[2]}</span>
-                            </div>
-                          );
-                        }
-                      }
-                      if (line.startsWith('- ')) {
-                        return (
-                          <li key={lineIndex} className="text-gray-600 ml-4">
-                            {line.replace('- ', '').replace(/\*\*(.+?)\*\*/g, '$1')}
-                          </li>
-                        );
-                      }
-                      return line ? <span key={lineIndex}>{line} </span> : null;
-                    });
-                  return <div key={index} className="mb-4">{processedText}</div>;
-                })}
-              </div>
-
-              <div className="mt-8 space-y-3">
-                {locationData.highlights.map((highlight, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex-shrink-0 flex items-center justify-center text-sm">✓</span>
-                    <span className="text-gray-700">{highlight}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Sticky right rail: services list + inline CTA card. Stays in view while reading the long content. */}
-            <aside className="lg:sticky lg:top-24 self-start space-y-6">
-              <Card className="bg-[#fff6ec] border border-orange-200/60" hover={false}>
-                <h3 className="text-xl font-bold text-navy-800 mb-2">
-                  Services in {locationData.name}
-                </h3>
-                <p className="text-sm text-gray-600 mb-5">
-                  Tap a service to see scope, prep, and what&apos;s included.
-                </p>
-                <div className="space-y-3">
-                  {SERVICES.map((service, i) => {
-                    const chipBg = ['#fde2c7', '#dbeafe', '#fff1de', '#e5edf5', '#ffe4d1'][i % 5];
-                    return (
-                      <Link
-                        key={service.id}
-                        href={`/${service.slug}`}
-                        className="flex items-center gap-4 p-3 rounded-2xl bg-white hover:shadow-md transition-shadow group"
-                        style={{ borderLeft: `6px solid ${chipBg}` }}
-                      >
-                        <div className="flex-1">
-                          <h4 className="font-semibold text-navy-800 group-hover:text-orange-600 transition-colors text-sm">
-                            {service.name}
-                          </h4>
-                        </div>
-                        <span aria-hidden className="text-gray-400 group-hover:text-orange-500 transition-colors">→</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </Card>
-
-              {/* Inline conversion CTA — keeps the lead path visible while reading */}
-              <div className="rounded-3xl bg-gradient-to-br from-orange-500 to-orange-600 text-white p-6 shadow-[0_18px_48px_-12px_rgba(234,113,30,0.45)]">
-                <h3 className="text-xl font-bold mb-2">Free quote in {locationData.name}</h3>
-                <p className="text-sm text-white/90 mb-4">
-                  Same crew from estimate to walk-through. Reply within 24 hours.
-                </p>
-                <Button href={getPhoneLink()} variant="white" size="md" external>
-                  Call {BUSINESS_INFO.phone}
-                </Button>
+            <aside id="quote" className="scroll-mt-24 lg:col-span-4 lg:col-start-9 lg:row-span-2">
+              <div className="lg:sticky lg:top-24">
+                <QuickQuoteForm locationName={locationData.name} promoTag={`${locationData.slug}-hero`} />
               </div>
             </aside>
+
+            <div className="lg:col-span-7">
+              <div className="[&>h2:first-child]:mt-0">{renderLongDescription(locationData.longDescription)}</div>
+
+              <ul className="list-square space-y-2 mt-10 font-semibold">
+                {locationData.highlights.map((highlight, index) => (
+                  <li key={index}>{highlight}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Container>
       </section>
-
-      <BrushDivider color="#fff6ec" />
 
       {/* {Service} in {Location} block */}
       {sil && (
@@ -314,39 +260,28 @@ export default async function LocationPage({ params }: LocationPageProps) {
         />
       )}
 
-      <BrushDivider color="#ffffff" flip />
-
       {/* Services showcase — services-first emphasis per client direction
           (interior, exterior, cabinet, pool deck, commercial). The SIL block
           above already covers neighborhood/local-area signal inline, so this
           section is intentionally service-focused, not geography-focused. */}
       {servicesShowcase && <ServicesShowcase block={servicesShowcase} />}
 
-      {/* Why hire — extracted from longDescription, white cards on cream pastel */}
+      {/* Why hire — extracted from longDescription */}
       {whyHireCards && whyHireCards.length > 0 && whyHireHeading && (
         <WhyHireSection heading={whyHireHeading} cards={whyHireCards} />
       )}
 
-      <BrushDivider color="#ffffff" flip />
-
-      {/* Google reviews — official embed style */}
-      <section className="py-20 bg-white">
+      {/* Google reviews */}
+      <section className="section bg-white">
         <Container>
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-navy-800">
-              Google reviews from {locationData.name} customers
-            </h2>
-            <p className="text-gray-600 mt-2">
-              {BUSINESS_INFO.aggregateRating.reviewCount} verified Google reviews · 5-star rated.
-            </p>
-          </div>
-          <GoogleReviewsEmbed reviews={reviewsToShow} />
+          <h2 className="mb-10 md:mb-14 max-w-[24ch]">Google reviews from {locationData.name} customers</h2>
+          <GoogleReviewsEmbed reviews={reviewsToShow.slice(0, 6)} />
         </Container>
       </section>
 
       {/* FAQ */}
       {faqs && faqs.length > 0 && (
-        <section className="py-20 bg-[#fff6ec]">
+        <section className="section bg-primer">
           <Container>
             <PaintChipFAQ
               faqs={faqs}
@@ -357,32 +292,25 @@ export default async function LocationPage({ params }: LocationPageProps) {
         </section>
       )}
 
-      <BrushDivider color="#ffffff" flip />
-
       {/* Nearby areas */}
       {nearbyLocations.length > 0 && (
-        <section className="py-12 bg-white">
+        <section className="py-16 md:py-20 bg-white">
           <Container>
-            <h2 className="text-xl font-bold text-navy-800 mb-6 text-center">
-              Service areas near {locationData.name}
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3">
+            <h2>Service areas near {locationData.name}</h2>
+            <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
               {nearbyLocations.map((loc) => (
-                <Link
-                  key={loc.slug}
-                  href={`/${loc.slug}-house-painters`}
-                  className="px-4 py-2 bg-orange-50 hover:bg-orange-100 text-navy-700 hover:text-orange-700 rounded-full transition-colors border border-orange-200/60"
-                >
-                  {loc.name}
-                </Link>
+                <li key={loc.slug}>
+                  <Link href={`/${loc.slug}-house-painters`} className="link">
+                    {loc.name}
+                  </Link>
+                </li>
               ))}
-              <Link
-                href="/areas-we-serve"
-                className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-full transition-colors"
-              >
-                All service areas
-              </Link>
-            </div>
+              <li>
+                <Link href="/areas-we-serve" className="link">
+                  All service areas
+                </Link>
+              </li>
+            </ul>
           </Container>
         </section>
       )}
@@ -401,8 +329,6 @@ export default async function LocationPage({ params }: LocationPageProps) {
       <StickyMobileCallBar
         whatsappMessage={`Hi! I'm looking for painting services in ${locationData.name}. Can I get a free quote?`}
       />
-
-      <StillLookingPopup locationName={locationData.name} promoTag={`still-looking-${locationData.slug}`} />
     </>
   );
 }

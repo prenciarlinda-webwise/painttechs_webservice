@@ -1,21 +1,19 @@
-'use client';
-
-import { Container, SectionHeading } from '@/components/ui';
-import GoogleReviewsEmbed from '@/components/features/GoogleReviewsEmbed';
+import { Container } from '@/components/ui';
+import GoogleReviewsSlider from '@/components/features/GoogleReviewsSlider';
 import { getSortedTestimonials } from '@/data/testimonials';
 
 export default function Testimonials() {
   const sortedReviews = getSortedTestimonials();
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <section className="section bg-white">
       <Container>
-        <SectionHeading
-          title="What Our Customers Say"
-          subtitle="See what Jacksonville homeowners say about us on Google."
-        />
+        <div className="mb-10 md:mb-12">
+          <h2>What Our Customers Say</h2>
+          <p className="lead mt-4">See what Jacksonville homeowners say about us on Google.</p>
+        </div>
 
-        <GoogleReviewsEmbed reviews={sortedReviews} />
+        <GoogleReviewsSlider reviews={sortedReviews} />
       </Container>
     </section>
   );

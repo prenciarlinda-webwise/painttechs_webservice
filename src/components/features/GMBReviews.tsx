@@ -8,11 +8,11 @@ interface GMBReviewsProps {
 
 export default function GMBReviews({ className = '' }: GMBReviewsProps) {
   return (
-    <div className={`bg-white rounded-xl shadow-lg overflow-hidden ${className}`}>
+    <div className={`bg-white overflow-hidden ${className}`}>
       {/* Header */}
-      <div className="bg-gradient-to-r from-navy-800 to-navy-900 p-6 text-white">
+      <div className="bg-night p-6 text-white">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center">
+          <div className="w-16 h-16 bg-white flex items-center justify-center">
             <svg className="w-10 h-10" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
               <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -25,15 +25,15 @@ export default function GMBReviews({ className = '' }: GMBReviewsProps) {
             <div className="flex items-center gap-2 mt-1">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
-                  <svg key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                  <svg key={i} className="w-5 h-5 text-star" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                 ))}
               </div>
               <span className="font-semibold">5.0</span>
-              <span className="text-gray-300">on Google</span>
+              <span className="text-night-soft">on Google</span>
             </div>
-            <p className="text-sm text-gray-300 mt-2">Click the map to see reviews and directions</p>
+            <p className="text-sm text-night-soft mt-2">Click the map to see reviews and directions</p>
           </div>
         </div>
       </div>
@@ -59,13 +59,13 @@ export default function GMBReviews({ className = '' }: GMBReviewsProps) {
       </a>
 
       {/* CTA */}
-      <div className="p-6 bg-gray-50">
+      <div className="p-6 bg-primer">
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href={BUSINESS_INFO.links.gmb}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-navy-800 hover:bg-orange-500 text-white font-semibold rounded-lg transition-colors"
+            className="btn btn-primary"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
@@ -76,7 +76,7 @@ export default function GMBReviews({ className = '' }: GMBReviewsProps) {
             href={`https://search.google.com/local/writereview?placeid=ChIJFVjxkBFX-YgR0DtgEv1TtWQ`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-navy-800 text-navy-800 hover:bg-orange-500 hover:border-orange-500 hover:text-white font-semibold rounded-lg transition-colors"
+            className="btn btn-outline"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
@@ -84,7 +84,7 @@ export default function GMBReviews({ className = '' }: GMBReviewsProps) {
             Leave a Review
           </a>
         </div>
-        <p className="text-sm text-gray-500 mt-4 text-center">
+        <p className="text-sm text-ink-soft mt-4 text-center">
           Your feedback helps us improve and helps others find quality painting services!
         </p>
       </div>

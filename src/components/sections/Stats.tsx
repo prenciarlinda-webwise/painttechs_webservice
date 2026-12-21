@@ -57,7 +57,7 @@ function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {
 
 export default function Stats() {
   return (
-    <section className="py-16 bg-gradient-to-r from-navy-800 to-navy-900 relative overflow-hidden">
+    <section className="py-16 bg-night relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -75,7 +75,7 @@ export default function Stats() {
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
               <AnimatedNumber value={stat.value} suffix={stat.suffix} />
-              <p className="text-gray-300 mt-2 font-medium">{stat.label}</p>
+              <p className="text-night-soft mt-2 font-medium">{stat.label}</p>
             </div>
           ))}
         </div>

@@ -1,44 +1,20 @@
 import { BUSINESS_INFO } from '@/lib/constants';
 
-interface TrustBadge {
-  icon: string;
-  iconClass: string;
-  label: string;
-}
-
-const BADGES: TrustBadge[] = [
-  {
-    icon: '★',
-    iconClass: 'text-orange-500',
-    label: `${BUSINESS_INFO.aggregateRating.ratingValue} · ${BUSINESS_INFO.aggregateRating.reviewCount} Google reviews`,
-  },
-  {
-    icon: '✓',
-    iconClass: 'text-blue-600',
-    label: 'Licensed & insured in FL',
-  },
-  {
-    icon: '◆',
-    iconClass: 'text-orange-600',
-    label: 'Sherwin-Williams & Benjamin Moore',
-  },
-  {
-    icon: '◷',
-    iconClass: 'text-blue-700',
-    label: 'Evening estimates until 10 PM',
-  },
+// Not rendered anywhere since the redesign (badge rows were removed from the
+// location pages). Kept as a plain text list in case it is wanted again.
+const POINTS = [
+  `${BUSINESS_INFO.aggregateRating.ratingValue} rating, ${BUSINESS_INFO.aggregateRating.reviewCount} Google reviews`,
+  'Licensed & insured in FL',
+  'Sherwin-Williams & Benjamin Moore',
+  'Evening estimates until 10 PM',
 ];
 
 export default function TrustBadgeRow() {
   return (
-    <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-navy-800/90 text-sm md:text-[15px]">
-      {BADGES.map((b, i) => (
-        <span key={b.label} className="inline-flex items-center gap-2 whitespace-nowrap">
-          {i > 0 && <span aria-hidden className="text-orange-300/70 -ml-3 mr-3 hidden md:inline">·</span>}
-          <span aria-hidden className={`${b.iconClass} text-base leading-none`}>{b.icon}</span>
-          <span>{b.label}</span>
-        </span>
+    <ul className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-ink-soft">
+      {POINTS.map((point) => (
+        <li key={point}>{point}</li>
       ))}
-    </div>
+    </ul>
   );
 }

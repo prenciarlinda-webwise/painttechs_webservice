@@ -14,39 +14,23 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
 
   if (state.succeeded) {
     return (
-      <div className="relative w-full max-w-md rounded-3xl bg-[#fff6ec] border border-orange-200/60 shadow-[0_18px_48px_-12px_rgba(234,113,30,0.25)] p-6 md:p-7 text-center">
-        <span aria-hidden className="absolute -top-2 right-6 text-orange-500 text-xl tracking-widest select-none">· · ·</span>
-        <div className="mx-auto w-14 h-14 rounded-full bg-orange-100 flex items-center justify-center mb-3">
-          <svg className="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h3 className="text-lg font-bold text-navy-800 mb-1">Thanks — we got it.</h3>
-        <p className="text-sm text-gray-600 mb-4">
+      <div className="w-full max-w-md bg-white p-6 md:p-8 text-ink">
+        <h3 className="pr-8 text-ink">Thanks, we got it.</h3>
+        <p className="mt-2 text-ink-soft">
           A Paint-Techs estimator will reach out within 24 hours about your {locationName} project.
         </p>
-        <a
-          href={getPhoneLink()}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2.5 px-5 text-sm transition"
-        >
-          Or call now — {BUSINESS_INFO.phone}
+        <a href={getPhoneLink()} className="btn btn-outline mt-5 w-full">
+          Or call now: {BUSINESS_INFO.phone}
         </a>
       </div>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="relative w-full max-w-md rounded-3xl bg-[#fff6ec] border border-orange-200/60 shadow-[0_18px_48px_-12px_rgba(234,113,30,0.25)] p-6 md:p-7"
-    >
-      <span aria-hidden className="absolute -top-2 right-6 text-orange-500 text-xl tracking-widest select-none">· · ·</span>
-
-      <div className="mb-4">
-        <h3 className="text-lg font-bold text-navy-800">
-          Brush me a quote in <span className="italic text-orange-600">{locationName}</span>
-        </h3>
-        <p className="text-sm text-gray-600 mt-1">Free, no-obligation. Replies within 24h.</p>
+    <form onSubmit={handleSubmit} className="w-full max-w-md bg-white p-6 md:p-8 text-ink">
+      <div className="mb-5 pr-8">
+        <h3 className="text-ink">Request a free quote in {locationName}</h3>
+        <p className="mt-1 text-sm text-ink-soft">Free, no-obligation. Replies within 24h.</p>
       </div>
 
       {/* Hidden routing context — appears in the Formspree inbox so we know which page submitted */}
@@ -61,9 +45,10 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
             required
             name="name"
             placeholder="Your name"
-            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-orange-200/70 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition"
+            aria-label="Your name"
+            className="field"
           />
-          <ValidationError field="name" prefix="Name" errors={state.errors} className="text-xs text-red-600 mt-1" />
+          <ValidationError field="name" prefix="Name" errors={state.errors} className="text-sm text-danger mt-1" />
         </div>
         <div>
           <input
@@ -71,25 +56,28 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
             required
             name="phone"
             placeholder="Phone (e.g. 904-555-0123)"
-            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-orange-200/70 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition"
+            aria-label="Phone"
+            className="field"
           />
-          <ValidationError field="phone" prefix="Phone" errors={state.errors} className="text-xs text-red-600 mt-1" />
+          <ValidationError field="phone" prefix="Phone" errors={state.errors} className="text-sm text-danger mt-1" />
         </div>
         <div>
           <input
             type="email"
             name="email"
             placeholder="Email (optional)"
-            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-orange-200/70 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition"
+            aria-label="Email (optional)"
+            className="field"
           />
-          <ValidationError field="email" prefix="Email" errors={state.errors} className="text-xs text-red-600 mt-1" />
+          <ValidationError field="email" prefix="Email" errors={state.errors} className="text-sm text-danger mt-1" />
         </div>
         <div>
           <select
             name="serviceType"
             required
             defaultValue={defaultService}
-            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-orange-200/70 text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-400 transition"
+            aria-label="Service needed"
+            className="field"
           >
             <option value="">Service needed…</option>
             {SERVICES.map((s) => (
@@ -102,23 +90,20 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
             name="project"
             rows={2}
             placeholder="A line about your project (optional)"
-            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-orange-200/70 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition resize-none"
+            aria-label="A line about your project (optional)"
+            className="field resize-none"
           />
-          <ValidationError field="project" prefix="Project" errors={state.errors} className="text-xs text-red-600 mt-1" />
+          <ValidationError field="project" prefix="Project" errors={state.errors} className="text-sm text-danger mt-1" />
         </div>
       </div>
 
-      <ValidationError errors={state.errors} className="text-sm text-red-600 mt-3" />
+      <ValidationError errors={state.errors} className="text-sm text-danger mt-3" />
 
-      <button
-        type="submit"
-        disabled={state.submitting}
-        className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 hover:bg-orange-600 disabled:opacity-70 text-white font-semibold py-3 px-5 transition shadow-[0_8px_20px_-6px_rgba(234,113,30,0.55)]"
-      >
-        {state.submitting ? 'Sending…' : 'Brush me a quote →'}
+      <button type="submit" disabled={state.submitting} className="btn btn-primary mt-4 w-full">
+        {state.submitting ? 'Sending…' : 'Request my free quote'}
       </button>
 
-      <p className="mt-3 text-[11px] text-gray-500 text-center">
+      <p className="mt-3 text-sm text-ink-soft">
         Free quote. We reply within 24 hours. Your info stays private.
       </p>
     </form>
