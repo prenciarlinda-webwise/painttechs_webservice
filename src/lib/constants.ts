@@ -1,8 +1,9 @@
 // Paint-Techs LLC Business Information
 // NAP (Name, Address, Phone) - Consistent across all pages for Local SEO
 
-// Formspree form endpoint — all on-site lead forms POST here.
-// Endpoint: https://formspree.io/f/mojgykjy
+// Formspree form endpoint (https://formspree.io/f/mojgykjy). Not used by the live quote
+// form at the moment: Formspree rejects its requests, so the form hands the request to
+// WhatsApp instead (components/features/QuickQuoteForm.tsx).
 export const FORMSPREE_ID = 'mojgykjy';
 
 export const BUSINESS_INFO = {
