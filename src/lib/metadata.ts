@@ -121,7 +121,7 @@ export const generateServiceMetadata = (
 ): Metadata => {
   return generateMetadata({
     title: `${serviceName} Services Jacksonville FL`,
-    description: `${serviceDescription} Professional ${serviceName.toLowerCase()} services in Jacksonville and Northeast Florida. Free estimates from Paint-Techs LLC. Call (904) 762-7062!`,
+    description: `${serviceDescription} Professional ${serviceName.toLowerCase()} services in Jacksonville and Northeast Florida. Free estimates from Paint-Techs LLC. Call ${BUSINESS_INFO.phone}!`,
     path: `/${slug}`,
   });
 };

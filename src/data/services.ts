@@ -1,5 +1,7 @@
 // Detailed service data for service pages
 
+import { BUSINESS_INFO } from '@/lib/constants';
+
 export interface ServiceDetail {
   id: string;
   name: string;
@@ -82,8 +84,8 @@ Whether you're looking for interior house painting near me, need specialty finis
       'interior painting',
       'interior painting contractor',
     ],
-    metaTitle: 'Interior Painters Jacksonville - (904) 762-7062 - Paint-Techs LLC',
-    metaDescription: 'Interior painters in Jacksonville, FL. 5★ rated with 52 Google reviews. Interior house painting, trim, and accent walls. Licensed, insured, evening estimates until 10 PM. Free quotes: (904) 762-7062',
+    metaTitle: `Interior Painters Jacksonville - ${BUSINESS_INFO.phone} - Paint-Techs LLC`,
+    metaDescription: `Interior painters in Jacksonville, FL. 5★ rated with 52 Google reviews. Interior house painting, trim, and accent walls. Licensed, insured, evening estimates until 10 PM. Free quotes: ${BUSINESS_INFO.phone}`,
   },
   {
     id: 'exterior-painting',
@@ -176,8 +178,8 @@ Unlike national chains, we're a local Jacksonville painting company that underst
       'exterior house painting services',
       'exterior painting companies near me',
     ],
-    metaTitle: 'Exterior House Painters Jacksonville - (904) 762-7062 - Paint-Techs',
-    metaDescription: 'Exterior house painters in Jacksonville, FL. UV-resistant Sherwin-Williams Duration coatings, wood-rot repair, 5-year warranty. 5★ rated, 52 reviews. Free quotes: (904) 762-7062',
+    metaTitle: `Exterior House Painters Jacksonville - ${BUSINESS_INFO.phone} - Paint-Techs`,
+    metaDescription: `Exterior house painters in Jacksonville, FL. UV-resistant Sherwin-Williams Duration coatings, wood-rot repair, 5-year warranty. 5★ rated, 52 reviews. Free quotes: ${BUSINESS_INFO.phone}`,
   },
   {
     id: 'cabinet-painting',
@@ -262,8 +264,8 @@ Our kitchen cabinet painting services are available throughout Jacksonville and 
       { question: 'Are there cabinet painters near me in Jacksonville?', answer: 'Yes — Paint-Techs LLC is a Jacksonville-based cabinet painting company, not a national franchise, so the same local crew that quotes your kitchen also does the refinishing work. We serve Jacksonville, Ponte Vedra, St. Augustine, Orange Park, Fleming Island, Mandarin, and the Beaches, with most kitchens completed in 3-5 days at 50-70% less than full cabinet replacement.' },
     ],
     keywords: ['cabinet painting jacksonville fl', 'cabinet refinishing jacksonville fl', 'kitchen cabinet painting', 'kitchen cabinet refinishing', 'kitchen cabinet painting contractors', 'kitchen cabinet painting near me', 'kitchen cabinet painting services', 'professional kitchen cabinet painting', 'cabinet painting near me', 'cabinet refinishing near me', 'kitchen cabinet refacing near me', 'kitchen cabinet painters near me', 'cabinet refacing jacksonville', 'cabinet refacing jacksonville fl', 'jacksonville cabinet painting', 'cabinet painters near me', 'cabinet painters', 'cabinet painter', 'kitchen cabinet painter near me', 'cabinet painting services'],
-    metaTitle: 'Cabinet Painting Jacksonville FL - (904) 762-7062 - Paint-Techs',
-    metaDescription: 'Kitchen cabinet painting & refinishing in Jacksonville, FL. Factory-smooth HVLP spray finish, 10+ year durability, saves 50-70% vs replacement. 5★ rated. Free quotes: (904) 762-7062',
+    metaTitle: `Cabinet Painting Jacksonville FL - ${BUSINESS_INFO.phone} - Paint-Techs`,
+    metaDescription: `Kitchen cabinet painting & refinishing in Jacksonville, FL. Factory-smooth HVLP spray finish, 10+ year durability, saves 50-70% vs replacement. 5★ rated. Free quotes: ${BUSINESS_INFO.phone}`,
   },
   {
     id: 'commercial-painting',
@@ -347,7 +349,7 @@ Our commercial painting services cover a wide range of properties, from small of
     // 360painting ranks pos 19 for the same term from a non-dedicated hub page, so this
     // is an achievable on-page win, not a domain-authority ceiling).
     metaTitle: 'Commercial Painting Contractors Jacksonville - Paint-Techs',
-    metaDescription: 'Commercial painting contractors Jacksonville businesses trust. Off-hours scheduling, fully insured, 5-star rated. Free quotes: (904) 762-7062',
+    metaDescription: `Commercial painting contractors Jacksonville businesses trust. Off-hours scheduling, fully insured, 5-star rated. Free quotes: ${BUSINESS_INFO.phone}`,
   },
   {
     id: 'pool-deck-painting',
@@ -439,7 +441,7 @@ Whether you have a concrete pool deck, paver deck, or existing cool deck surface
     // Kept "Pool Deck" in the title (not generic "Deck Painting") so the page doesn't
     // overclaim scope — Paint-Techs does pool decks, not general wood decks/porches.
     metaTitle: 'Pool Deck Painting Near Me - Jacksonville, FL - Paint-Techs',
-    metaDescription: 'Deck painting near me? Paint-Techs delivers cool deck coatings for Jacksonville, FL pools. Heat-reflective, slip-resistant, 5-star rated. (904) 762-7062',
+    metaDescription: `Deck painting near me? Paint-Techs delivers cool deck coatings for Jacksonville, FL pools. Heat-reflective, slip-resistant, 5-star rated. ${BUSINESS_INFO.phone}`,
   },
 ];
 

@@ -1,7 +1,9 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
-import { SERVICES, getPhoneLink, getWhatsAppLink, BUSINESS_INFO } from '@/lib/constants';
+import { FormEvent, useRef, useState } from 'react';
+import { SERVICES, getWhatsAppLink, BUSINESS_INFO } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
+import { trackFormSuccess } from '@/lib/tracking';
 
 interface QuickQuoteFormProps {
   locationName: string;
@@ -40,9 +42,14 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
   // Set once WhatsApp has been opened; the same link is then offered again in case the
   // browser blocked the new tab or the visitor closed it.
   const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
+  // True once this form has handed its request to WhatsApp. A second submit (a double
+  // click, Enter pressed twice) is ignored, so one chat is opened and one lead is counted.
+  const handedOff = useRef(false);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (handedOff.current) return;
+    handedOff.current = true;
     const data = new FormData(e.currentTarget);
     const value = (field: string) => String(data.get(field) ?? '').trim();
     const link = getWhatsAppLink(
@@ -57,6 +64,9 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
       }),
     );
     setWhatsappLink(link);
+    // The hand-off to WhatsApp is the lead. Only the fact is recorded, never what was typed,
+    // and before the chat opens, because that can take this tab to WhatsApp.
+    trackFormSuccess('whatsapp', 'form');
     // Opened inside the click itself, so browsers treat it as the visitor's own action.
     // If a new tab is refused, WhatsApp opens in this one instead.
     const opened = window.open(link, '_blank');
@@ -75,9 +85,9 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
         <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 w-full">
           Open WhatsApp again
         </a>
-        <a href={getPhoneLink()} className="btn btn-outline mt-3 w-full">
+        <PhoneLink location="form" className="btn btn-outline mt-3 w-full">
           Or call now: {BUSINESS_INFO.phone}
-        </a>
+        </PhoneLink>
       </div>
     );
   }

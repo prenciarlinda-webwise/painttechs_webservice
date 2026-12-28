@@ -1,10 +1,11 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Container, Button, PageHero, CropImage, FaqList } from '@/components/ui';
+import { Container, PageHero, CropImage, FaqList } from '@/components/ui';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
+import PhoneLink from '@/components/tracking/PhoneLink';
 import JsonLd from '@/components/seo/JsonLd';
 import { generateMetadata } from '@/lib/metadata';
 import { generateServicesListSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/schema';
@@ -18,7 +19,7 @@ import { BUSINESS_INFO } from '@/lib/constants';
 // a second time (see src/lib/metadata.ts fullTitle check).
 export const metadata: Metadata = generateMetadata({
   title: 'Painting Services in Jacksonville, FL - Paint-Techs LLC',
-  description: 'Painting services in Jacksonville, FL from a licensed painting company: interior, exterior, cabinet, pool deck and commercial. Free quotes: (904) 762-7062',
+  description: `Painting services in Jacksonville, FL from a licensed painting company: interior, exterior, cabinet, pool deck and commercial. Free quotes: ${BUSINESS_INFO.phone}`,
   path: '/services',
 });
 
@@ -113,9 +114,9 @@ export default function ServicesPage() {
         <QuoteFormButton variant="primary" size="lg" title="Request a free painting quote" promoTag="services-hero">
           Get Free Quote
         </QuoteFormButton>
-        <Button href={`tel:${BUSINESS_INFO.phoneRaw}`} variant="white" size="lg" external>
+        <PhoneLink location="hero" className="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer">
           Call {BUSINESS_INFO.phone}
-        </Button>
+        </PhoneLink>
       </PageHero>
 
       {/* Direct-answer block for "painting services jacksonville" / "painting company jacksonville" AEO/AI-Overview intent,

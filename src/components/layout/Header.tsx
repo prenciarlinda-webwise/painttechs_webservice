@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { BUSINESS_INFO, SERVICES, getPhoneLink } from '@/lib/constants';
+import { BUSINESS_INFO, SERVICES } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
 import { locationsData } from '@/data/locations';
 import { Container } from '@/components/ui';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
@@ -155,13 +156,13 @@ export default function Header() {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-5">
-            <a
-              href={getPhoneLink()}
+            <PhoneLink
+              location="header"
               className="flex items-center gap-2 font-semibold text-ink hover:text-cobalt transition-colors"
             >
               <PhoneIcon />
               <span className="hidden xl:inline">{BUSINESS_INFO.phone}</span>
-            </a>
+            </PhoneLink>
             <QuoteFormButton
               variant="primary"
               size="sm"
@@ -230,10 +231,10 @@ export default function Header() {
             ))}
 
             <div className="grid gap-3 pt-5">
-              <a href={getPhoneLink()} className="btn btn-outline w-full">
+              <PhoneLink location="header" className="btn btn-outline w-full">
                 <PhoneIcon />
                 Call {BUSINESS_INFO.phone}
-              </a>
+              </PhoneLink>
               <QuoteFormButton
                 variant="primary"
                 className="w-full"

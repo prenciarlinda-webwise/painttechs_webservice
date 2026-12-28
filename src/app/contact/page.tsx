@@ -6,11 +6,13 @@ import JsonLd from '@/components/seo/JsonLd';
 import QuickQuoteForm from '@/components/features/QuickQuoteForm';
 import { generateMetadata } from '@/lib/metadata';
 import { generateContactPageSchema, generateBreadcrumbSchema } from '@/lib/schema';
-import { BUSINESS_INFO, getPhoneLink, getEmailLink } from '@/lib/constants';
+import { BUSINESS_INFO } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
+import EmailLink from '@/components/tracking/EmailLink';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Contact Paint-Techs LLC - Free Painting Estimates Jacksonville FL',
-  description: 'Contact Paint-Techs LLC for free painting estimates in Jacksonville, FL. Call (904) 762-7062 or send a quote request. Available 7 days a week, 8AM-10PM.',
+  description: `Contact Paint-Techs LLC for free painting estimates in Jacksonville, FL. Call ${BUSINESS_INFO.phone} or send a quote request. Available 7 days a week, 8AM-10PM.`,
   path: '/contact',
 });
 
@@ -54,9 +56,9 @@ export default function ContactPage() {
                   Talk to a real estimator. {BUSINESS_INFO.hours.display}.
                 </p>
                 <div className="mt-4">
-                  <Button href={getPhoneLink()} variant="primary" external>
+                  <PhoneLink location="body" className="btn btn-primary" target="_blank" rel="noopener noreferrer">
                     Call {BUSINESS_INFO.phone}
-                  </Button>
+                  </PhoneLink>
                 </div>
               </div>
 
@@ -66,9 +68,13 @@ export default function ContactPage() {
                   Send project details. Reply within 24 hours.
                 </p>
                 <div className="mt-4">
-                  <Button href={getEmailLink('Painting Quote Request')} variant="outline" external>
-                    {BUSINESS_INFO.email}
-                  </Button>
+                  <EmailLink
+                    location="body"
+                    subject="Painting Quote Request"
+                    className="btn btn-outline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
                 </div>
               </div>
 

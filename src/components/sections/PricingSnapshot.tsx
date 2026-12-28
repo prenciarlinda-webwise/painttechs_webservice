@@ -1,6 +1,6 @@
 import Container from '@/components/ui/Container';
-import { Button } from '@/components/ui';
-import { BUSINESS_INFO, getPhoneLink } from '@/lib/constants';
+import { BUSINESS_INFO } from '@/lib/constants';
+import PhoneLink, { LINK_AS_TEXT } from '@/components/tracking/PhoneLink';
 
 interface PriceRow {
   label: string;
@@ -59,15 +59,15 @@ export default function PricingSnapshot({
           <div>
             <h3>Is a free, on-site estimate really free?</h3>
             <p className="mt-3 text-ink-soft">
-              Yes. Every Paint-Techs LLC estimate is free, written, itemized, and includes a fixed price (not a range). No deposit and no commitment until you sign. Estimates available daily 8 AM – 10 PM at {BUSINESS_INFO.phone}.
+              Yes. Every Paint-Techs LLC estimate is free, written, itemized, and includes a fixed price (not a range). No deposit and no commitment until you sign. Estimates available daily 8 AM – 10 PM at <PhoneLink location="body" className={LINK_AS_TEXT} />.
             </p>
           </div>
         </div>
 
         <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-14">
-          <Button href={getPhoneLink()} variant="primary" size="lg" external>
+          <PhoneLink location="body" className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
             Get my free quote — {BUSINESS_INFO.phone}
-          </Button>
+          </PhoneLink>
           <p className="text-ink-soft">Open daily 8 AM – 10 PM. Same-week scheduling.</p>
         </div>
       </Container>

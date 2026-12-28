@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { BUSINESS_INFO, SERVICES, SERVICE_AREAS, getPhoneLink, getEmailLink } from '@/lib/constants';
+import { BUSINESS_INFO, SERVICES, SERVICE_AREAS } from '@/lib/constants';
 import { Container } from '@/components/ui';
 import { QuoteFormTrigger } from '@/components/features/QuoteFormButton';
+import PhoneLink from '@/components/tracking/PhoneLink';
+import EmailLink from '@/components/tracking/EmailLink';
 
 const footerLink = 'text-night-soft hover:text-white transition-colors';
 
@@ -110,14 +112,10 @@ export default function Footer() {
               <h3 className="mb-5 text-lg font-bold tracking-normal text-white">Contact Us</h3>
               <ul className="space-y-2.5">
                 <li>
-                  <a href={getPhoneLink()} title="Call Paint-Techs LLC Jacksonville Painters" className="link-light">
-                    {BUSINESS_INFO.phone}
-                  </a>
+                  <PhoneLink location="footer" title="Call Paint-Techs LLC Jacksonville Painters" className="link-light" />
                 </li>
                 <li>
-                  <a href={getEmailLink()} title="Email Paint-Techs LLC Jacksonville Painters" className={footerLink}>
-                    {BUSINESS_INFO.email}
-                  </a>
+                  <EmailLink location="footer" title="Email Paint-Techs LLC Jacksonville Painters" className={footerLink} />
                 </li>
                 <li>{BUSINESS_INFO.address.full}</li>
                 <li>{BUSINESS_INFO.hours.display}, 7 Days a Week</li>

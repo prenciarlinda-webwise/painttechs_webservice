@@ -1,5 +1,7 @@
 // Location data for local SEO landing pages
 
+import { BUSINESS_INFO } from '@/lib/constants';
+
 export type ParagraphSegment = string | { text: string; href: string };
 
 export interface LocationFAQ {
@@ -137,7 +139,7 @@ We cover every Duval County ZIP code, including 32202 downtown, 32204-32210 in R
     // (SEMrush: home pos 25-42 vs. this page pos 58-83 on the same queries). This page
     // now targets the neighborhood-level Duval County angle instead of duplicating home.
     metaTitle: 'Jacksonville Neighborhood House Painters - Paint-Techs LLC',
-    metaDescription: 'Jacksonville house painters for every Duval County neighborhood: Riverside, San Marco, Mandarin. 5-star rated, 52 reviews. Free quotes: (904) 762-7062',
+    metaDescription: `Jacksonville house painters for every Duval County neighborhood: Riverside, San Marco, Mandarin. 5-star rated, 52 reviews. Free quotes: ${BUSINESS_INFO.phone}`,
     keywords: ['jacksonville neighborhood painters', 'duval county house painters', 'duval county painting contractor', 'riverside san marco painters', 'mandarin house painters jacksonville', 'painters by neighborhood jacksonville', 'southside arlington painters'],
   },
   {
@@ -203,8 +205,8 @@ Our Nocatee painting service covers ZIP codes 32081 and 32082 across every villa
       'Licensed and insured in St. Johns County',
     ],
     neighborhoods: ['Twenty Mile', 'Twenty Mile Village', 'Tidewater', 'Coastal Oaks', 'Austin Park', 'Addison Park', 'Greenleaf Village', 'Lakeside', 'Artisan Lakes', 'Town Center', 'Willowcove', 'Kelly Pointe'],
-    metaTitle: 'Nocatee House Painters - (904) 762-7062 - Paint-Techs LLC',
-    metaDescription: 'House painters in Nocatee, FL — 5★ rated, 52 Google reviews. Interior, exterior, cabinet refinishing across St. Johns County. Same-week scheduling, evening estimates. Free quotes: (904) 762-7062',
+    metaTitle: `Nocatee House Painters - ${BUSINESS_INFO.phone} - Paint-Techs LLC`,
+    metaDescription: `House painters in Nocatee, FL — 5★ rated, 52 Google reviews. Interior, exterior, cabinet refinishing across St. Johns County. Same-week scheduling, evening estimates. Free quotes: ${BUSINESS_INFO.phone}`,
     keywords: ['nocatee painters', 'nocatee house painters', 'st johns painting', 'house painters nocatee', 'nocatee painting company', 'painters in nocatee', 'st johns county painters', 'cabinet painting nocatee'],
   },
   {
@@ -269,8 +271,8 @@ Our Ponte Vedra painting service covers ZIP codes 32082 and 32004 across every n
       'Premium materials and expert craftsmanship',
     ],
     neighborhoods: ['Sawgrass', 'TPC Sawgrass', 'Marsh Landing', 'Ponte Vedra Colony', 'Old Ponte Vedra', 'The Plantation', 'Sawgrass Country Club', 'Sawgrass Players Club', 'Ocean Grande'],
-    metaTitle: 'Ponte Vedra Beach Painters - (904) 762-7062 - Paint-Techs LLC',
-    metaDescription: 'House painters in Ponte Vedra Beach, FL — 5★ rated. Serving Sawgrass, Marsh Landing, TPC Sawgrass with marine-grade coatings for coastal homes. Free quotes: (904) 762-7062',
+    metaTitle: `Ponte Vedra Beach Painters - ${BUSINESS_INFO.phone} - Paint-Techs LLC`,
+    metaDescription: `House painters in Ponte Vedra Beach, FL — 5★ rated. Serving Sawgrass, Marsh Landing, TPC Sawgrass with marine-grade coatings for coastal homes. Free quotes: ${BUSINESS_INFO.phone}`,
     keywords: ['ponte vedra beach painters', 'painting contractor ponte vedra fl', 'house painters ponte vedra beach', 'ponte vedra painting company', 'luxury home painters ponte vedra', 'sawgrass painters'],
   },
   {
@@ -326,8 +328,8 @@ Our Jax Beach painting service covers ZIP code 32250 across every neighborhood: 
       'Quick response for beach area',
     ],
     neighborhoods: ['Jacksonville Beach', 'Beaches Town Center', 'South Jax Beach'],
-    metaTitle: 'Jacksonville Beach House Painters - (904) 762-7062 - Paint-Techs',
-    metaDescription: 'Professional painters in Jacksonville Beach, FL. Coastal home specialists with salt-resistant paints. Protect your beach home. Call (904) 762-7062!',
+    metaTitle: `Jacksonville Beach House Painters - ${BUSINESS_INFO.phone} - Paint-Techs`,
+    metaDescription: `Professional painters in Jacksonville Beach, FL. Coastal home specialists with salt-resistant paints. Protect your beach home. Call ${BUSINESS_INFO.phone}!`,
     keywords: ['jacksonville beach painters', 'jax beach painting', 'painters jacksonville beach fl', 'beach house painting'],
   },
   {
@@ -388,8 +390,8 @@ Our Atlantic Beach painting service covers ZIP code 32233 across every neighborh
     // this is reinforcement, not a cannibalization fix — jacksonville-beach's incidental
     // mention of "Atlantic Beach" as a neighboring service area ranks a distant pos 69
     // for the same term, not a real competing signal).
-    metaTitle: 'Atlantic Beach House Painters - (904) 762-7062 - Paint-Techs',
-    metaDescription: 'Painting services in Atlantic Beach, FL from a coastal home specialist. Salt-resistant exterior systems, fair pricing. Call Paint-Techs: (904) 762-7062',
+    metaTitle: `Atlantic Beach House Painters - ${BUSINESS_INFO.phone} - Paint-Techs`,
+    metaDescription: `Painting services in Atlantic Beach, FL from a coastal home specialist. Salt-resistant exterior systems, fair pricing. Call Paint-Techs: ${BUSINESS_INFO.phone}`,
     keywords: ['atlantic beach painters', 'painting atlantic beach fl', 'painting services atlantic beach', 'atlantic beach painting services', 'painters near atlantic beach'],
   },
   {
@@ -446,8 +448,8 @@ Our St. Augustine painting service covers ZIP codes 32080, 32084, 32086, 32092, 
       'Licensed and insured in St. Johns County',
     ],
     neighborhoods: ['Historic District', 'Davis Shores', 'Anastasia Island', 'World Golf Village', 'Vilano Beach', 'Crescent Beach', 'Butler Beach', 'Palencia', 'St. Augustine Beach', 'Uptown', 'Lincolnville'],
-    metaTitle: 'St. Augustine House Painters - (904) 762-7062 - Paint-Techs',
-    metaDescription: 'Top-rated painting contractor in St. Augustine, FL. Historic home specialists serving Davis Shores, Anastasia Island & World Golf Village. Free estimates: (904) 762-7062',
+    metaTitle: `St. Augustine House Painters - ${BUSINESS_INFO.phone} - Paint-Techs`,
+    metaDescription: `Top-rated painting contractor in St. Augustine, FL. Historic home specialists serving Davis Shores, Anastasia Island & World Golf Village. Free estimates: ${BUSINESS_INFO.phone}`,
     keywords: ['st augustine painters', 'painting contractor st augustine fl', 'house painters st augustine', 'st augustine painting company', 'painters near st augustine', 'st johns county painters'],
   },
   {
@@ -503,8 +505,8 @@ Our Fernandina Beach painting service covers ZIP codes 32034 and 32035 across al
       'Resort property experience',
     ],
     neighborhoods: ['Historic Downtown', 'Amelia Island Plantation', 'Summer Beach', 'American Beach', 'Amelia Park'],
-    metaTitle: 'Fernandina Beach House Painters - (904) 762-7062 - Paint-Techs',
-    metaDescription: 'Professional painters in Fernandina Beach & Amelia Island, FL. Coastal home specialists, historic expertise. Free estimates: (904) 762-7062',
+    metaTitle: `Fernandina Beach House Painters - ${BUSINESS_INFO.phone} - Paint-Techs`,
+    metaDescription: `Professional painters in Fernandina Beach & Amelia Island, FL. Coastal home specialists, historic expertise. Free estimates: ${BUSINESS_INFO.phone}`,
     keywords: ['fernandina beach painters', 'amelia island painting', 'painters fernandina beach fl', 'amelia island painters'],
   },
   {
@@ -560,8 +562,8 @@ Our Middleburg painting service covers ZIP code 32068 across every neighborhood:
       'Quality work guaranteed',
     ],
     neighborhoods: ['Middleburg', 'Black Creek', 'Swimming Pen Creek'],
-    metaTitle: 'Middleburg House Painters - (904) 762-7062 - Paint-Techs LLC',
-    metaDescription: 'Professional painters serving Middleburg, FL and Clay County. Quality interior & exterior painting. Free estimates. Call Paint-Techs: (904) 762-7062',
+    metaTitle: `Middleburg House Painters - ${BUSINESS_INFO.phone} - Paint-Techs LLC`,
+    metaDescription: `Professional painters serving Middleburg, FL and Clay County. Quality interior & exterior painting. Free estimates. Call Paint-Techs: ${BUSINESS_INFO.phone}`,
     keywords: ['middleburg painters', 'painting contractor middleburg', 'house painters middleburg fl', 'clay county painters'],
   },
   {
@@ -617,8 +619,8 @@ Our Orange Park painting service covers ZIP codes 32003, 32065, and 32073 across
       'Flexible scheduling available',
     ],
     neighborhoods: ['Orange Park', 'Fleming Island', 'Oakleaf', 'Eagle Harbor', 'Green Cove Springs'],
-    metaTitle: 'Orange Park House Painters - (904) 762-7062 - Paint-Techs LLC',
-    metaDescription: 'Professional painters in Orange Park & Fleming Island, FL. Quality painting services for Clay County homes. Call Paint-Techs: (904) 762-7062',
+    metaTitle: `Orange Park House Painters - ${BUSINESS_INFO.phone} - Paint-Techs LLC`,
+    metaDescription: `Professional painters in Orange Park & Fleming Island, FL. Quality painting services for Clay County homes. Call Paint-Techs: ${BUSINESS_INFO.phone}`,
     keywords: ['orange park painters', 'painting contractor orange park', 'house painters orange park fl', 'fleming island painters'],
   },
   {
@@ -639,8 +641,8 @@ We also serve the broader Nassau County area, including Callahan and Hilliard, b
       'Quality materials and workmanship',
     ],
     neighborhoods: ['Yulee', 'Nassauville', 'Callahan', 'Hilliard'],
-    metaTitle: 'Yulee House Painters - (904) 762-7062 - Paint-Techs LLC',
-    metaDescription: 'Professional painters in Yulee & Nassau County, FL. Quality painting for new and existing homes. Free estimates. Call Paint-Techs: (904) 762-7062',
+    metaTitle: `Yulee House Painters - ${BUSINESS_INFO.phone} - Paint-Techs LLC`,
+    metaDescription: `Professional painters in Yulee & Nassau County, FL. Quality painting for new and existing homes. Free estimates. Call Paint-Techs: ${BUSINESS_INFO.phone}`,
     keywords: ['yulee painters', 'painting contractor yulee', 'house painters yulee fl', 'nassau county painters'],
   },
 ];

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { Archivo } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/features/WhatsAppButton';
 import JsonLd from '@/components/seo/JsonLd';
+import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components/tracking/GoogleTagManager';
+import PageContext from '@/components/tracking/PageContext';
 import { generateLocalBusinessSchema, generateOrganizationSchema, generateWebsiteSchema } from '@/lib/schema';
 import { defaultMetadata } from '@/lib/metadata';
 
@@ -25,31 +26,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={archivo.variable}>
       <head>
-        {/* Google Tag Manager */}
-        <Script id="gtm-script" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-P37L9WQF');`}
-        </Script>
-        {/* End Google Tag Manager */}
         {/* Schema.org JSON-LD */}
         <JsonLd data={generateLocalBusinessSchema()} />
         <JsonLd data={generateOrganizationSchema()} />
         <JsonLd data={generateWebsiteSchema()} />
       </head>
       <body className="antialiased">
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-P37L9WQF"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
+        {/* Google Tag Manager, with the container ID from NEXT_PUBLIC_GTM_ID. The page type is
+            pushed ahead of the loader, so GTM has it before the container starts. */}
+        <GoogleTagManagerNoScript />
+        <PageContext />
+        <GoogleTagManager />
         <Header />
         <main className="min-h-screen pt-16">{children}</main>
         <Footer />

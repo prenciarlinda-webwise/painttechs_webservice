@@ -10,7 +10,8 @@ import { getPublicImageSize } from '@/components/features/blogImages';
 import JsonLd from '@/components/seo/JsonLd';
 import { generateArticleSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/schema';
 import { blogPosts, getBlogPostBySlug, getRecentPosts } from '@/data/blog-posts';
-import { BUSINESS_INFO, getWhatsAppLink, getPhoneLink } from '@/lib/constants';
+import { BUSINESS_INFO, getWhatsAppLink } from '@/lib/constants';
+import PhoneLink, { PHONE_LINK_TARGET, linkPhones } from '@/components/tracking/PhoneLink';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -58,9 +59,10 @@ function extractHeadings(content: string): { id: string; text: string }[] {
     });
 }
 
-// Render inline markdown: **bold**, [links](url)
+// Render inline markdown: **bold**, [links](url). A link written as [words](phone) is a
+// phone link, and the business number written out in a sentence becomes one as well.
 function renderInline(text: string) {
-  const parts: (string | React.ReactElement)[] = [];
+  const parts: React.ReactNode[] = [];
   // Match bold and links
   const regex = /(\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\))/g;
   let lastIndex = 0;
@@ -68,11 +70,18 @@ function renderInline(text: string) {
 
   while ((match = regex.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
+      parts.push(linkPhones(text.slice(lastIndex, match.index)));
     }
     if (match[2]) {
       // Bold
-      parts.push(<strong key={match.index} className="font-bold">{match[2]}</strong>);
+      parts.push(<strong key={match.index} className="font-bold">{linkPhones(match[2])}</strong>);
+    } else if (match[3] && match[4] === PHONE_LINK_TARGET) {
+      // Phone link
+      parts.push(
+        <PhoneLink key={match.index} location="body" className="link">
+          {match[3]}
+        </PhoneLink>
+      );
     } else if (match[3] && match[4]) {
       // Link
       const isExternal = /^https?:\/\//.test(match[4]);
@@ -90,7 +99,7 @@ function renderInline(text: string) {
     lastIndex = match.index + match[0].length;
   }
   if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
+    parts.push(linkPhones(text.slice(lastIndex)));
   }
   return parts.length > 0 ? parts : text;
 }
@@ -293,9 +302,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                               Paint-Techs LLC offers free estimates for all painting services in Jacksonville and Northeast Florida.
                             </p>
                             <div className="mt-5 flex flex-col sm:flex-row gap-3">
-                              <a href={getPhoneLink()} className="btn btn-primary">
+                              <PhoneLink location="body" className="btn btn-primary">
                                 Call {BUSINESS_INFO.phone}
-                              </a>
+                              </PhoneLink>
                               <a
                                 href={getWhatsAppLink('Hi! I found your blog post and would like a free painting quote.')}
                                 target="_blank"

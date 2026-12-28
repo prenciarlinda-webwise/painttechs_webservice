@@ -613,7 +613,7 @@ export const generateContactPageSchema = () => ({
   '@type': 'ContactPage',
   '@id': `${BUSINESS_INFO.website}/contact/#webpage`,
   name: 'Contact Paint-Techs LLC',
-  description: 'Contact Paint-Techs LLC for free painting estimates in Jacksonville, FL. Call (904) 762-7062 or message us on WhatsApp. Evening estimates available until 10PM.',
+  description: `Contact Paint-Techs LLC for free painting estimates in Jacksonville, FL. Call ${BUSINESS_INFO.phone} or message us on WhatsApp. Evening estimates available until 10PM.`,
   url: `${BUSINESS_INFO.website}/contact`,
   mainEntity: {
     '@type': 'HousePainter',

@@ -1,4 +1,10 @@
 // Blog post data for SEO content marketing
+//
+// The phone number is never typed into a post: write ${BUSINESS_INFO.phone} where it should
+// show, and [link words](phone) for a link that calls the business. The blog page turns both
+// into phone links (components/tracking/PhoneLink.tsx).
+
+import { BUSINESS_INFO } from '@/lib/constants';
 
 export interface BlogPost {
   id: string;
@@ -42,7 +48,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'How do I get an accurate painting estimate?',
-        answer: 'An on-site walkthrough is the only way to get an accurate number, because square footage, surface condition, and color changes all affect the price. Paint-Techs LLC provides free, no-obligation estimates across Jacksonville and Northeast Florida, including evening appointments until 10 PM. Call (904) 762-7062 to schedule.',
+        answer: `An on-site walkthrough is the only way to get an accurate number, because square footage, surface condition, and color changes all affect the price. Paint-Techs LLC provides free, no-obligation estimates across Jacksonville and Northeast Florida, including evening appointments until 10 PM. Call ${BUSINESS_INFO.phone} to schedule.`,
       },
     ],
     content: `
@@ -155,7 +161,7 @@ You can lower your painting cost without buying a worse job. Paint several rooms
 
 ---
 
-Ready for a real number instead of a range? Paint-Techs LLC gives free, no-obligation estimates across [Jacksonville](/jacksonville-house-painters) and our full [Northeast Florida service area](/areas-we-serve), with evening appointments until 10 PM. [Contact us](/contact) or call (904) 762-7062 to schedule your free painting quote today.
+Ready for a real number instead of a range? Paint-Techs LLC gives free, no-obligation estimates across [Jacksonville](/jacksonville-house-painters) and our full [Northeast Florida service area](/areas-we-serve), with evening appointments until 10 PM. [Contact us](/contact) or call ${BUSINESS_INFO.phone} to schedule your free painting quote today.
 `,
     category: 'Cost Guides',
     tags: ['house painting cost', 'painting estimate', 'exterior painting cost', 'interior painting cost', 'cost to paint a house'],
@@ -256,7 +262,7 @@ Rinse the exterior once or twice a year to remove salt and mildew spores, especi
 
 ---
 
-Not sure which product or color is right for your siding? Paint-Techs LLC gives free, no-obligation [exterior painting](/exterior-painting) assessments across [Jacksonville](/jacksonville-house-painters) and Northeast Florida and recommends the right system for your specific walls. [Contact us](/contact) or call (904) 762-7062 to get started.
+Not sure which product or color is right for your siding? Paint-Techs LLC gives free, no-obligation [exterior painting](/exterior-painting) assessments across [Jacksonville](/jacksonville-house-painters) and Northeast Florida and recommends the right system for your specific walls. [Contact us](/contact) or call ${BUSINESS_INFO.phone} to get started.
 `,
     category: 'Exterior Painting',
     tags: ['exterior paint', 'best exterior paint', 'coastal home paint', 'humidity', 'acrylic paint'],
@@ -377,7 +383,7 @@ A walkthrough beats any online calculator because the painter can count rooms, m
 
 ---
 
-Planning an interior refresh? Paint-Techs LLC offers free, no-obligation interior estimates across [Jacksonville](/jacksonville-house-painters) and Northeast Florida, including evening appointments until 10 PM. [Contact us](/contact) or call (904) 762-7062 to schedule.
+Planning an interior refresh? Paint-Techs LLC offers free, no-obligation interior estimates across [Jacksonville](/jacksonville-house-painters) and Northeast Florida, including evening appointments until 10 PM. [Contact us](/contact) or call ${BUSINESS_INFO.phone} to schedule.
 `,
     category: 'Cost Guides',
     tags: ['interior painting cost', 'painting cost per room', 'interior painting', 'painting estimate'],
@@ -459,7 +465,7 @@ Plan exterior work for your region's dry, mild window and book several weeks ahe
 
 ---
 
-Want your repaint timed for the best possible result? Paint-Techs LLC schedules projects across [Jacksonville](/jacksonville-house-painters) and Northeast Florida around the right weather window and offers free, no-obligation estimates. [Contact us](/contact) or call (904) 762-7062 to plan your project.
+Want your repaint timed for the best possible result? Paint-Techs LLC schedules projects across [Jacksonville](/jacksonville-house-painters) and Northeast Florida around the right weather window and offers free, no-obligation estimates. [Contact us](/contact) or call ${BUSINESS_INFO.phone} to plan your project.
 `,
     category: 'Exterior Painting',
     tags: ['best time to paint', 'painting season', 'exterior painting', 'paint drying temperature'],
@@ -552,7 +558,7 @@ The cleanest result comes from painting the garage door during a full exterior r
 
 ---
 
-Refreshing your curb appeal? Paint-Techs LLC paints garage doors, trim, and full exteriors across [Jacksonville](/jacksonville-house-painters) and Northeast Florida, with free color guidance and no-obligation estimates. [Contact us](/contact) or call (904) 762-7062.
+Refreshing your curb appeal? Paint-Techs LLC paints garage doors, trim, and full exteriors across [Jacksonville](/jacksonville-house-painters) and Northeast Florida, with free color guidance and no-obligation estimates. [Contact us](/contact) or call ${BUSINESS_INFO.phone}.
 `,
     category: 'Color Inspiration',
     tags: ['garage door paint colors', 'curb appeal', 'exterior color', 'paint colors'],
@@ -653,7 +659,7 @@ Credentials and quotes do most of the work, but pay attention to how a contracto
 
 ---
 
-Looking for a painter who checks every box on this list? Paint-Techs LLC is licensed, insured, offers a full range of [painting services](/services), and is backed by dozens of five-star reviews across [Jacksonville](/jacksonville-house-painters) and Northeast Florida. [Contact us](/contact) or call (904) 762-7062 for a free, no-obligation estimate.
+Looking for a painter who checks every box on this list? Paint-Techs LLC is licensed, insured, offers a full range of [painting services](/services), and is backed by dozens of five-star reviews across [Jacksonville](/jacksonville-house-painters) and Northeast Florida. [Contact us](/contact) or call ${BUSINESS_INFO.phone} for a free, no-obligation estimate.
 `,
     category: 'Hiring Guides',
     tags: ['how to choose a painter', 'hiring a painting contractor', 'painting contractor', 'painter checklist'],
@@ -789,7 +795,7 @@ A typical Paint-Techs LLC color consult takes 45 to 90 minutes, walks every room
 
 Paint-Techs LLC offers free color consultations as part of every interior painting project across [Jacksonville](/jacksonville-house-painters), [Nocatee](/nocatee-house-painters), [Ponte Vedra Beach](/ponte-vedra-beach-house-painters), [St. Augustine](/st-augustine-house-painters), [Jacksonville Beach](/jacksonville-beach-house-painters), [Atlantic Beach](/atlantic-beach-house-painters), [Fernandina Beach](/fernandina-beach-house-painters), [Middleburg](/middleburg-house-painters), [Orange Park](/orange-park-house-painters), [Yulee](/yulee-house-painters), and every community in our [Northeast Florida service area](/areas-we-serve).
 
-A typical project includes: on-site color consultation, sample applications on your walls, premium paint in your chosen colors from Sherwin-Williams, Benjamin Moore, or PPG, full surface preparation, two coats minimum, and a written workmanship warranty. [Call (904) 762-7062](/contact) or request a quote on any form on this site for a free estimate within 24 hours.
+A typical project includes: on-site color consultation, sample applications on your walls, premium paint in your chosen colors from Sherwin-Williams, Benjamin Moore, or PPG, full surface preparation, two coats minimum, and a written workmanship warranty. [Call ${BUSINESS_INFO.phone}](phone) or request a quote on any form on this site for a free estimate within 24 hours.
 
 ---
 
@@ -3279,7 +3285,7 @@ Popcorn removal produces a surprising amount of debris (we typically generate 4 
 
 Our standard popcorn ceiling project includes: asbestos pre-test (we coordinate with a licensed lab), full surface protection of floors and walls, wet-scrape or skim-coat depending on whether the ceiling is painted, drywall patching for any imperfections, stain-blocking primer, and two coats of premium flat ceiling paint. Most single rooms finish in one day; a whole-home repaint finishes in 3 to 5 working days.
 
-Pair popcorn ceiling removal with a fresh [interior repaint](/interior-painting) and you get a dramatically brighter, more modern-looking home for a fraction of the cost of a renovation. Free, written, fixed-price estimates daily 8 AM to 10 PM. [call (904) 762-7062](/contact) or send a quote request through any form on this site and a Paint-Techs estimator will be in touch within 24 hours.
+Pair popcorn ceiling removal with a fresh [interior repaint](/interior-painting) and you get a dramatically brighter, more modern-looking home for a fraction of the cost of a renovation. Free, written, fixed-price estimates daily 8 AM to 10 PM. [call ${BUSINESS_INFO.phone}](phone) or send a quote request through any form on this site and a Paint-Techs estimator will be in touch within 24 hours.
 
 ---
 
@@ -3497,7 +3503,7 @@ A typical Paint-Techs LLC deck painting project includes:
 
 Paint-Techs LLC paints, stains, and recoats decks across [Jacksonville](/jacksonville-house-painters), [Nocatee](/nocatee-house-painters), [Ponte Vedra Beach](/ponte-vedra-beach-house-painters), [Jacksonville Beach](/jacksonville-beach-house-painters), [Atlantic Beach](/atlantic-beach-house-painters), [St. Augustine](/st-augustine-house-painters), [Fernandina Beach](/fernandina-beach-house-painters), and every community in our [service area](/areas-we-serve). For raised wood decks, our [exterior painting](/exterior-painting) team handles the project as part of a broader exterior repaint when timing aligns. For pool surrounds, see the dedicated [pool deck painting and cool-deck coating](/pool-deck-painting-staining) service. Different product, different prep, different price.
 
-Free, written, fixed-price estimates daily 8 AM to 10 PM. [Call (904) 762-7062](/contact) or send a quote request from any form on this site and a Paint-Techs estimator will be in touch within 24 hours with color samples and a clear price.
+Free, written, fixed-price estimates daily 8 AM to 10 PM. [Call ${BUSINESS_INFO.phone}](phone) or send a quote request from any form on this site and a Paint-Techs estimator will be in touch within 24 hours with color samples and a clear price.
 
 ---
 
@@ -3649,7 +3655,7 @@ Most Florida homes built between 1985 and 2010 have stucco exteriors that are no
 
 Paint-Techs LLC applies elastomeric coating systems on stucco and CMU homes throughout [Jacksonville](/jacksonville-house-painters), [Nocatee](/nocatee-house-painters), [Ponte Vedra Beach](/ponte-vedra-beach-house-painters), [St. Augustine](/st-augustine-house-painters), [Jacksonville Beach](/jacksonville-beach-house-painters), [Atlantic Beach](/atlantic-beach-house-painters), [Fernandina Beach](/fernandina-beach-house-painters), and the broader [Northeast Florida service area](/areas-we-serve). Each project includes pressure washing, full crack repair, bonding primer, two full coats of elastomeric paint at spec thickness, and a written workmanship warranty.
 
-Free, written, fixed-price estimates daily 8 AM to 10 PM. [Call (904) 762-7062](/contact) or send a quote request from any form on this site. A Paint-Techs estimator will be in touch within 24 hours with a clear scope and price for your specific home.
+Free, written, fixed-price estimates daily 8 AM to 10 PM. [Call ${BUSINESS_INFO.phone}](phone) or send a quote request from any form on this site. A Paint-Techs estimator will be in touch within 24 hours with a clear scope and price for your specific home.
 
 ---
 
@@ -3805,7 +3811,7 @@ A typical Paint-Techs LLC accent wall add-on adds \\$200 to \\$600 to a single-r
 
 Paint-Techs LLC paints accent walls (flat color, board-and-batten, shiplap, or limewash) as part of every interior painting project across [Jacksonville](/jacksonville-house-painters), [Nocatee](/nocatee-house-painters), [Ponte Vedra Beach](/ponte-vedra-beach-house-painters), [St. Augustine](/st-augustine-house-painters), [Jacksonville Beach](/jacksonville-beach-house-painters), [Atlantic Beach](/atlantic-beach-house-painters), [Fernandina Beach](/fernandina-beach-house-painters), [Middleburg](/middleburg-house-painters), [Orange Park](/orange-park-house-painters), [Yulee](/yulee-house-painters), and every community in our [service area](/areas-we-serve).
 
-Free, written, fixed-price estimates include on-site color consultation, sample applications, premium paint from Sherwin-Williams or Benjamin Moore, full surface prep, and a workmanship warranty on every finish. [Call (904) 762-7062](/contact) or send a quote request from any form on this site and a Paint-Techs estimator will be in touch within 24 hours with color recommendations and a clear price for the work.
+Free, written, fixed-price estimates include on-site color consultation, sample applications, premium paint from Sherwin-Williams or Benjamin Moore, full surface prep, and a workmanship warranty on every finish. [Call ${BUSINESS_INFO.phone}](phone) or send a quote request from any form on this site and a Paint-Techs estimator will be in touch within 24 hours with color recommendations and a clear price for the work.
 
 ---
 
@@ -4545,7 +4551,7 @@ Paint-Techs LLC finishes trim, crown moulding, wainscoting, and built-ins throug
 
 ![Freshly painted interior hallway with staircase in sage green, representing the same careful prep and finish quality Hardie board siding needs outside](/images/interior-hallway-staircase-sage-green.webp)
 
-Hardie board and other fiber cement siding need a proper field-applied paint job unless the boards already arrived factory-finished with ColorPlus Technology, and getting that first coat wrong is one of the fastest ways to turn a 30-year siding investment into a 5-year paint job. This guide covers the paint type manufacturers actually require, the prep steps that protect your warranty, and where the process gets risky enough that [professional exterior painting](/exterior-painting) beats a DIY weekend. [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) if you would rather skip straight to the estimate.
+Hardie board and other fiber cement siding need a proper field-applied paint job unless the boards already arrived factory-finished with ColorPlus Technology, and getting that first coat wrong is one of the fastest ways to turn a 30-year siding investment into a 5-year paint job. This guide covers the paint type manufacturers actually require, the prep steps that protect your warranty, and where the process gets risky enough that [professional exterior painting](/exterior-painting) beats a DIY weekend. [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) if you would rather skip straight to the estimate.
 
 ## What paint does Hardie board siding need
 
@@ -4610,7 +4616,7 @@ A properly prepped and painted Hardie board exterior typically holds up 10 to 15
 
 Fiber cement is heavier and more brittle than wood, cutting and handling it generates silica dust that requires proper respiratory protection, and confirming whether a ColorPlus panel is still under an active finish warranty is not always obvious from the ground. A professional crew also carries the liability coverage and lift equipment that two-story fiber cement work usually requires.
 
-Paint-Techs LLC handles fiber cement siding as part of every [residential exterior painting project in Jacksonville](/residential-exterior-painting-jacksonville), including the warranty check, substrate-appropriate prep, and a written workmanship warranty on the finished job. We cover the broader case for hiring out exterior work in [why professional exterior painting is worth it](/blog/benefits-of-professional-exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) and we will tell you straight whether your siding needs a full repaint, spot repairs, or nothing at all yet.
+Paint-Techs LLC handles fiber cement siding as part of every [residential exterior painting project in Jacksonville](/residential-exterior-painting-jacksonville), including the warranty check, substrate-appropriate prep, and a written workmanship warranty on the finished job. We cover the broader case for hiring out exterior work in [why professional exterior painting is worth it](/blog/benefits-of-professional-exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) and we will tell you straight whether your siding needs a full repaint, spot repairs, or nothing at all yet.
 
 ## Hardie board siding in Northeast Florida
 
@@ -4654,7 +4660,7 @@ Fiber cement is one of the most common siding materials on newer construction ac
 
 ![Freshly painted exterior painting project in Orange Park, FL, showing the same careful prep brick exteriors need](/images/painting-project-orange-park-fl-6.webp)
 
-Painting exterior brick is one of the most permanent decisions a homeowner can make about their house, since removing paint from brick afterward is expensive and can damage the surface for good. Get the product and prep right and a painted brick exterior can look sharp for 15 to 20 years. Get it wrong, most often by trapping moisture behind a non-breathable coating, and you are looking at spalling brick and a repaint within a few years. This guide covers what [the Brick Industry Association](https://www.gobrick.com/resources/technical-notes) actually recommends, the prep steps that matter, and where this job is worth handing to a [professional exterior painter](/exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) if you would rather get an expert opinion before touching a brush to brick.
+Painting exterior brick is one of the most permanent decisions a homeowner can make about their house, since removing paint from brick afterward is expensive and can damage the surface for good. Get the product and prep right and a painted brick exterior can look sharp for 15 to 20 years. Get it wrong, most often by trapping moisture behind a non-breathable coating, and you are looking at spalling brick and a repaint within a few years. This guide covers what [the Brick Industry Association](https://www.gobrick.com/resources/technical-notes) actually recommends, the prep steps that matter, and where this job is worth handing to a [professional exterior painter](/exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) if you would rather get an expert opinion before touching a brush to brick.
 
 ## Why painting brick is riskier than painting wood or stucco
 
@@ -4717,7 +4723,7 @@ Apply a bonding primer if the paint manufacturer's system calls for one, then tw
 
 Diagnosing whether brick has an active moisture problem takes experience, since efflorescence and a genuine leak can look similar at a glance, and painting over the wrong one wastes the whole job. A professional crew also has the mortar repair skills, the right primer-and-paint system for your specific brick, and the liability coverage for a job that is hard to undo if it goes wrong.
 
-Paint-Techs LLC evaluates the brick for moisture issues before quoting any exterior brick repaint, as part of every [residential exterior painting project in Jacksonville](/residential-exterior-painting-jacksonville). We cover the broader case for hiring out exterior work in [why professional exterior painting is worth it](/blog/benefits-of-professional-exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) and we will tell you honestly whether your brick is a good candidate for paint.
+Paint-Techs LLC evaluates the brick for moisture issues before quoting any exterior brick repaint, as part of every [residential exterior painting project in Jacksonville](/residential-exterior-painting-jacksonville). We cover the broader case for hiring out exterior work in [why professional exterior painting is worth it](/blog/benefits-of-professional-exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) and we will tell you honestly whether your brick is a good candidate for paint.
 
 ## Painting brick in Northeast Florida
 
@@ -4758,7 +4764,7 @@ Brick homes are common across older Duval and St. Johns County neighborhoods, an
     content: `
 # Removing Textured Walls: Skim Coat Guide (2026)
 
-Getting rid of textured walls almost always means skim coating: applying thin layers of joint compound over the existing knockdown, orange-peel, or splatter texture until the surface reads as flat, then priming and painting. It is less destructive and less dusty than trying to scrape or sand the texture off the drywall directly. This guide covers the asbestos-testing step older homes need, the skim coat process itself, and where this job is worth handing to a [professional interior painter](/interior-painting) instead of a DIY weekend. [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) if you would rather skip straight to an estimate.
+Getting rid of textured walls almost always means skim coating: applying thin layers of joint compound over the existing knockdown, orange-peel, or splatter texture until the surface reads as flat, then priming and painting. It is less destructive and less dusty than trying to scrape or sand the texture off the drywall directly. This guide covers the asbestos-testing step older homes need, the skim coat process itself, and where this job is worth handing to a [professional interior painter](/interior-painting) instead of a DIY weekend. [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) if you would rather skip straight to an estimate.
 
 ## Test for asbestos first if your home is older
 
@@ -4816,7 +4822,7 @@ Skim coating typically runs $1-3 per square foot professionally, or roughly $500
 
 Getting a skim-coated wall to look genuinely flat, not just "less textured," takes a practiced hand with a taping knife and a good eye for raking light, which is light that hits the wall at a low angle and reveals every ridge and dip a flashlight held straight-on would miss. Mistakes here do not show up until the wall is painted and the sun comes through a window at the wrong angle, at which point fixing it means redoing the skim coat, not just adding another coat of paint.
 
-Paint-Techs LLC skim coats and repaints textured walls as part of our standard [interior painting](/interior-painting) services across Jacksonville. [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) and we can tell you honestly whether your texture needs a full skim coat or whether a coat of paint over the existing texture is the smarter, cheaper move.
+Paint-Techs LLC skim coats and repaints textured walls as part of our standard [interior painting](/interior-painting) services across Jacksonville. [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) and we can tell you honestly whether your texture needs a full skim coat or whether a coat of paint over the existing texture is the smarter, cheaper move.
 
 ## Textured walls in Northeast Florida homes
 
@@ -4938,7 +4944,7 @@ Large rooms are also where skim coat over wallpaper repairs go wrong fastest, si
 
 This is the one that gets overlooked most in Jacksonville's older pockets like Riverside, Avondale, and San Marco, and it's just as common in [St. Augustine's](/st-augustine-house-painters) historic districts, where plenty of homes still have original plaster or early drywall under multiple rounds of wallpaper. If your home was built before 1978, any paint layer under that wallpaper may contain lead, and dry-sanding, scraping, or steaming it without the right containment can release lead dust into the room. The EPA's [Renovation, Repair and Painting Rule](https://www.epa.gov/lead/renovation-repair-and-painting-program) sets specific containment and cleanup requirements for exactly this situation, and licensed contractors working on pre-1978 homes are required to follow it. This isn't a rule to work around with a dust mask and an open window; it's a health issue for anyone living in the house during and after the work, especially kids and pregnant women.
 
-Every job Paint-Techs takes on, whether it's a straightforward paint-over or a full lead-safe wallpaper removal, gets the same prep standard. Owner Vitor built the company's warranty around that standard when he [founded the company](/about) in 2020: if the prep isn't right, the warranty doesn't apply, because a paint job is only as good as what's underneath it. If you're not sure which category your walls fall into, a quick call to [(904) 762-7062](tel:+19047627062) for a free assessment is faster than guessing wrong and repainting twice.
+Every job Paint-Techs takes on, whether it's a straightforward paint-over or a full lead-safe wallpaper removal, gets the same prep standard. Owner Vitor built the company's warranty around that standard when he [founded the company](/about) in 2020: if the prep isn't right, the warranty doesn't apply, because a paint job is only as good as what's underneath it. If you're not sure which category your walls fall into, a quick call to [${BUSINESS_INFO.phone}](phone) for a free assessment is faster than guessing wrong and repainting twice.
 
 ## What a failed paint-over job actually costs you
 
@@ -4946,7 +4952,7 @@ We still get calls from homeowners whose wallpaper glue wasn't fully removed bef
 
 That sequence, done twice, typically runs 40 to 60% more in materials and labor than doing it right the first time. A single-layer, non-vinyl wallpaper job that would have taken a weekend to strip and prep properly can turn into a two-week project once a failed paint-over has to be undone first. That's why most contractors, us included, will talk a homeowner out of painting over wallpaper the moment vinyl, texture, or a second layer shows up on a walkthrough. It's the difference between a wall that holds for 10-plus years and one that needs to be redone before the first year is out.
 
-If you're weighing a DIY weekend against handling it once, correctly: Paint-Techs LLC has been prepping and painting Jacksonville homes since 2020, holds a 5.0 rating across 52 Google reviews, and works with Sherwin-Williams, Benjamin Moore, and PPG products on every job, including the primers and topcoats mentioned above. We also serve Nocatee, Ponte Vedra Beach, Jacksonville Beach, Atlantic Beach, Fernandina Beach, Middleburg, Orange Park, and Yulee. See our full range of [painting services](/services) if wallpaper is just one piece of a larger repaint. [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) before you buy a gallon of primer, and we'll tell you honestly whether your walls are a paint-over candidate or need to come down to bare drywall first.
+If you're weighing a DIY weekend against handling it once, correctly: Paint-Techs LLC has been prepping and painting Jacksonville homes since 2020, holds a 5.0 rating across 52 Google reviews, and works with Sherwin-Williams, Benjamin Moore, and PPG products on every job, including the primers and topcoats mentioned above. We also serve Nocatee, Ponte Vedra Beach, Jacksonville Beach, Atlantic Beach, Fernandina Beach, Middleburg, Orange Park, and Yulee. See our full range of [painting services](/services) if wallpaper is just one piece of a larger repaint. [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) before you buy a gallon of primer, and we'll tell you honestly whether your walls are a paint-over candidate or need to come down to bare drywall first.
 
 ## Frequently asked questions
 
@@ -5065,7 +5071,7 @@ The biggest factor in how long a repaint actually lasts isn't the paint can, it'
 
 This is the difference between a repaint that holds for 8 to 12 years and one that needs to be redone in 3 to 4 years. Paint-Techs backs exterior repaints with a 5-year workmanship warranty, and owner Vitor built that policy around the prep-first approach: if the workmanship or product fails within that window, it gets corrected. That's a meaningfully different guarantee than a low-bid repaint with no warranty at all, where the homeowner absorbs the full risk if the paint fails early. You can see the difference prep makes in a recent [residential exterior repaint we completed in Jacksonville](/residential-exterior-painting-jacksonville), or read more about our approach on the [about page](/about).
 
-If chalking, cracking, or peeling is already visible on your home, waiting another season usually just adds cost. [Call (904) 762-7062 for a free exterior repaint estimate](tel:+19047627062) and get a straight answer on whether you need spot repair or a full repaint.
+If chalking, cracking, or peeling is already visible on your home, waiting another season usually just adds cost. [Call ${BUSINESS_INFO.phone} for a free exterior repaint estimate](phone) and get a straight answer on whether you need spot repair or a full repaint.
 
 ## DIY touch-up, full repaint, or wait a year: your decision framework
 
@@ -5077,7 +5083,7 @@ Once you've checked for the signs above, most Jacksonville-area homes fall into 
 
 A professional repaint isn't just fresh color; it resets the clock with new caulk, primer, and a warrantied product system, which is a big part of why a properly prepped repaint outlasts a rushed one by several years. Our post on the [benefits of professional exterior painting](/blog/benefits-of-professional-exterior-painting) breaks down what a full-service repaint includes beyond the topcoat, and our [services page](/services) covers exterior painting alongside cabinet refinishing, pool deck coatings, and commercial work if you're planning more than one project. In the end, how often to repaint exterior walls, and how often should you repaint your house overall, depends more on sun exposure and paint quality than on any fixed year count.
 
-If you're not sure which category your home falls into, an honest inspection is faster than guessing. [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062), and we'll tell you straight whether it's a touch-up, a full repaint, or fine for another year.
+If you're not sure which category your home falls into, an honest inspection is faster than guessing. [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone), and we'll tell you straight whether it's a touch-up, a full repaint, or fine for another year.
 
 ## Frequently asked questions
 
@@ -5198,9 +5204,9 @@ It's reasonable to DIY with a no-sand cabinet paint approach if all of the follo
 
 Call a professional when any of these apply: the cabinets have already been painted once, the current finish is a thick catalyzed lacquer, the doors are MDF, laminate, or thermofoil, you're going lighter than the existing color, or you simply want the 10+ year result instead of the 2 to 4 year one. [A recent cabinet refinishing project in Nocatee](/cabinet-refinishing-nocatee) is a good example of what full prep, sanding included, produces on cabinets that had already failed once under a lighter DIY approach.
 
-If you're not sure which category your kitchen falls into, [reach out to Paint-Techs at (904) 762-7062](tel:+19047627062) for a quick, no-cost look at your cabinets before you buy a bottle of deglosser or commit to a full strip-and-sand weekend. If color is still an open question, our guide to [popular white cabinet paint colors](/blog/best-white-cabinet-paint-colors) is worth a look before you decide how much prep you'll need, since lighter colors typically demand more thorough prep to keep the old finish from showing through. For more on what a full professional refinish involves, see our breakdown of [cabinet refinishing in Jacksonville](/blog/cabinet-refinishing-jacksonville) or browse [Paint-Techs' full range of painting services](/services).
+If you're not sure which category your kitchen falls into, [reach out to Paint-Techs at ${BUSINESS_INFO.phone}](phone) for a quick, no-cost look at your cabinets before you buy a bottle of deglosser or commit to a full strip-and-sand weekend. If color is still an open question, our guide to [popular white cabinet paint colors](/blog/best-white-cabinet-paint-colors) is worth a look before you decide how much prep you'll need, since lighter colors typically demand more thorough prep to keep the old finish from showing through. For more on what a full professional refinish involves, see our breakdown of [cabinet refinishing in Jacksonville](/blog/cabinet-refinishing-jacksonville) or browse [Paint-Techs' full range of painting services](/services).
 
-Painting cabinets without sanding isn't a myth, and it isn't a scam either. It's a shortcut that works within a narrower set of conditions than most product labels admit. Paint-Techs has held every cabinet job to the same TSP-clean, degloss, sand, and prime process since 2020, which is part of why the company maintains a 5.0 rating across 52 Google reviews in the Jacksonville area, and would rather tell you honestly which category your cabinets fall into than sell you a service you don't need. [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) and find out whether your kitchen qualifies for the deglosser-only route or needs the full prep process.
+Painting cabinets without sanding isn't a myth, and it isn't a scam either. It's a shortcut that works within a narrower set of conditions than most product labels admit. Paint-Techs has held every cabinet job to the same TSP-clean, degloss, sand, and prime process since 2020, which is part of why the company maintains a 5.0 rating across 52 Google reviews in the Jacksonville area, and would rather tell you honestly which category your cabinets fall into than sell you a service you don't need. [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) and find out whether your kitchen qualifies for the deglosser-only route or needs the full prep process.
 
 ## Frequently asked questions
 
@@ -5296,7 +5302,7 @@ Apartment complexes, mixed-use retail centers, and multi-tenant office buildings
 
 Every job that ends on time starts with the same step: a walkthrough of the entire property before a single drop cloth goes down. That walkthrough should measure square footage section by section, flag sensitive areas like server rooms, walk-in coolers, or areas with fragile finishes, and confirm which entrances need to stay clear at all times. From that walkthrough, a serious contractor produces a written, day-by-day schedule, not a verbal estimate, showing exactly which section gets primed, painted, and reopened on which date. That document becomes the reference point for everyone: the business owner, the property manager, and the crew lead. When a schedule is only in someone's head, the first delay cascades into every phase after it. When it's written down and everyone has a copy, a single delay stays contained to that one section.
 
-A quick call to [(904) 762-7062](tel:+19047627062) is the easiest way to get a real, written schedule started, most business owners find it takes less than 20 minutes to describe their floor plan and get a proposed sequence back within a day or two.
+A quick call to [${BUSINESS_INFO.phone}](phone) is the easiest way to get a real, written schedule started, most business owners find it takes less than 20 minutes to describe their floor plan and get a proposed sequence back within a day or two.
 
 ## Questions to ask before you hire a commercial painting contractor
 
@@ -5321,7 +5327,7 @@ A phased, occupied-building repaint lives or dies on one thing: whether the sche
 
 None of this requires guesswork. A business can repaint a commercial building without closing if primer, two finish coats, and cleanup are all planned around square footage, hours of operation, and the realistic dry time of a low-odor commercial paint. The businesses that avoid surprise closures are the ones that ask for a written, phased schedule before work starts, not after the first can of paint is open.
 
-[Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) to walk through your floor plan and get a phased, written schedule that keeps your business open the entire time.
+[Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) to walk through your floor plan and get a phased, written schedule that keeps your business open the entire time.
 
 ## Frequently asked questions
 
@@ -5386,7 +5392,7 @@ Once you have the palette in hand, compare your desired color against it exactly
 
 If your color isn't on the pre-approved list, you'll need to go through the formal HOA approval process for exterior paint colors, which starts with a written application to the architectural review board. Most Northeast Florida communities use a standard form asking for your name, address, the paint brand and code for body, trim, and accent colors, and a physical sample. Some management companies now accept photos of a sample board, but many architectural review boards still require an actual painted sample, either a poster-board swatch or a section painted directly on the house. Once submitted, the application goes to the architectural review board, typically a group of three to five volunteer homeowners, for review. Turnaround commonly runs two to four weeks, depending on how often the board meets. Some communities review applications on a rolling basis; others only meet once a month, which is worth checking before you plan a project start date. Incomplete applications, missing a trim color or a sheen specification, are the most common cause of delay, since the board usually has to table the item and request the missing detail before voting again.
 
-If you'd rather skip the guesswork at this stage, [calling the Paint-Techs team at (904) 762-7062](tel:+19047627062) before you apply lets us check your proposed color against your community's guidelines and help you submit a paint sample to the HOA correctly the first time.
+If you'd rather skip the guesswork at this stage, [calling the Paint-Techs team at ${BUSINESS_INFO.phone}](phone) before you apply lets us check your proposed color against your community's guidelines and help you submit a paint sample to the HOA correctly the first time.
 
 ## What makes a submission get approved faster
 
@@ -5428,7 +5434,7 @@ A painting contractor who already has experience in your specific community can 
 
 Because board review commonly takes two to four weeks, and can run longer during summer months when some Florida boards meet less frequently, the biggest scheduling mistake is booking a painting crew before approval is final. A more reliable sequence looks like this: confirm the current color palette, submit your application four to six weeks before your target start date, wait for written approval (not a verbal yes from a single board member), then schedule paint purchase and the crew. Buying paint before approval is where most wasted material happens, since a color that gets sent back for a sheen change or a trim revision means the first batch goes unused. It's also worth timing the physical work around Florida's climate. Humidity and rain patterns affect cure time and finish quality on exterior paint, which is covered in more detail in [our guide to choosing exterior paint for a humid climate](/blog/best-exterior-paint-humid-climate). Pairing an approved color with the right paint chemistry for Florida weather, applied in the right season, is what makes a repaint project last.
 
-Whether you're just starting the HOA approval process for exterior paint colors or you've already been asked to resubmit, getting the color conversation right the first time saves paint, time, and back-and-forth with your board. For more on choosing a color you'll actually love once it's on the house, see [how to choose paint colors for your home](/blog/how-to-choose-paint-colors-for-your-home). And when you're ready to move from swatch to finished house, [see examples of our recent exterior work](/residential-exterior-painting-jacksonville) or explore our full [exterior painting services](/exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062).
+Whether you're just starting the HOA approval process for exterior paint colors or you've already been asked to resubmit, getting the color conversation right the first time saves paint, time, and back-and-forth with your board. For more on choosing a color you'll actually love once it's on the house, see [how to choose paint colors for your home](/blog/how-to-choose-paint-colors-for-your-home). And when you're ready to move from swatch to finished house, [see examples of our recent exterior work](/residential-exterior-painting-jacksonville) or explore our full [exterior painting services](/exterior-painting). [Call Paint-Techs LLC for a free painting quote in Jacksonville](phone).
 
 ## Frequently asked questions
 
@@ -5501,7 +5507,7 @@ Knowing how to remove mold before painting properly is the difference between a 
 
 Bleach is not the only option, and for landscaping-heavy properties it is often not the best one. A dedicated exterior mildewcide cleaner, typically built around a quaternary ammonium compound or sodium percarbonate rather than sodium hypochlorite, breaks down mildew pigment without bleaching nearby plants, mulch, or dark-colored trim. Most of these cleaners call for a 10 to 20 percent dilution with water, a 15 to 20 minute dwell time (slightly longer than bleach), and the same thorough rinse afterward. They also tend to leave a light residual biocide film that gives the surface a head start against regrowth during the drying window, before primer and topcoat go on. Whichever cleaner you choose, always test it on a small, hidden section of wall first and follow the dilution ratio on the label. Over-concentrating a cleaner does not clean faster, it just increases the risk of damaging paint, plants, or metal fixtures nearby.
 
-If your walls are showing the telltale vertical staining under gutters or below sprinkler heads, [call (904) 762-7062 to schedule a mildew assessment](tel:+19047627062) before you invest in another round of bleach and rags.
+If your walls are showing the telltale vertical staining under gutters or below sprinkler heads, [call ${BUSINESS_INFO.phone} to schedule a mildew assessment](phone) before you invest in another round of bleach and rags.
 
 ## Mildew resistant paint and mildewcide additives that prevent regrowth
 
@@ -5519,7 +5525,7 @@ A few less obvious moisture sources cause a surprising share of repeat mildew ca
 
 Most homeowners can handle a single round of surface mildew cleaning and touch-up painting themselves, provided the growth is limited to a small area, wipes away easily with a bleach or mildewcide test, and the substrate underneath feels solid with no soft spots or bubbling. A weekend of washing, an afternoon of drying, and a coat of quality mildew resistant paint is usually enough. Call a professional instead when black mold on siding covers more than roughly 20 to 25 percent of a wall or multiple walls, when it returns within 2 to 3 months of a proper cleaning rather than a full season, when you find soft or spongy siding, bubbling paint, or a musty smell near an exterior wall, or when the affected area is near a roofline, chimney, or window where a leak rather than surface humidity is the likely cause. In those cases, a licensed and insured painting contractor can assess whether the issue is paint-deep or structural, and, when needed, coordinate with a remediation specialist before any primer goes on. Paint-Techs LLC has handled exactly this kind of full exterior reset, including the prep, cleaning, and mildew resistant topcoat detailed in our [residential exterior repaint case study](/residential-exterior-painting-jacksonville), and backs exterior repaints with a 5-year workmanship warranty so the fix is expected to hold, not just look good on move-out day. You can see the full scope of that process, along with our other exterior services, on the [exterior painting page](/exterior-painting) or the full [services overview](/services). Getting mold and mildew on exterior paint under control comes down to chemistry, timing, and the right product, not just a stronger bleach mix.
 
-[Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062)
+[Call Paint-Techs LLC for a free painting quote in Jacksonville](phone)
 
 ## Frequently asked questions
 
@@ -5596,7 +5602,7 @@ Rental unit painting cost depends mostly on square footage, ceiling height, and 
 
 A few line items push the number up: popcorn ceiling removal or a ceiling repaint (ceilings are often skipped at turnover but show yellowing over time), lead-safe work practices in homes built before 1978, and heavy drywall repair from picture hangers or towel bars that were never patched by the last tenant. For a deeper breakdown of what drives painting costs up or down, see this [house painting cost guide](/blog/house-painting-cost), which applies to owner-occupied and rental scopes alike. Getting these numbers right up front is what separates a smooth rental property turnover painting budget from a surprise invoice mid-project.
 
-Ready to see real numbers for your properties? [Call (904) 762-7062](tel:+19047627062) for a per-unit pricing walkthrough before your next lease turns over, and you will have a set price for every future rental property turnover painting job instead of a fresh negotiation each time.
+Ready to see real numbers for your properties? [Call ${BUSINESS_INFO.phone}](phone) for a per-unit pricing walkthrough before your next lease turns over, and you will have a set price for every future rental property turnover painting job instead of a fresh negotiation each time.
 
 ## How professional crews coordinate around move-out and move-in inspection windows
 
@@ -5634,7 +5640,7 @@ There is also the liability side. Ladders on wet pool decks, oil-based primer in
 
 Whether you own a single rental home or manage a growing portfolio, the goal is the same: a fast, durable, predictable paint job that gets a unit back on the market without cutting corners on the finish. Standardize your colors, budget by unit type, keep good records at every move-out inspection, and lean on a crew built for turnaround instead of trying to fit rental property turnover painting into whatever hours are left in your week.
 
-[Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062)
+[Call Paint-Techs LLC for a free painting quote in Jacksonville](phone)
 
 ## Frequently asked questions
 
@@ -5736,7 +5742,7 @@ For a single-trade project, a repaint, a cabinet refinish, a pool deck resurface
 
 If painting is the only trade left standing between you and a finished remodel, [Paint-Techs LLC](/about), run by owner Vitor and an in-house crew rather than subcontractors, can step in directly for the interior repaint, exterior refresh, or cabinet refinishing that closes out the project. For guidance on vetting any painting contractor, ours or otherwise, see [how to choose a painting contractor](/blog/how-to-choose-a-painting-contractor).
 
-[Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) once your remodel timeline is set, and we will build the painting schedule around your other trades instead of making you work around ours.
+[Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) once your remodel timeline is set, and we will build the painting schedule around your other trades instead of making you work around ours.
 
 ## Frequently asked questions
 
@@ -5842,7 +5848,7 @@ Paint is scheduled after flooring, fixtures, millwork, and equipment installatio
 
 Paint-Techs LLC, run in-house by owner [Vitor](/about) rather than a rotating subcontractor crew, builds commercial schedules around a business's actual operating hours from the first estimate, not as an afterthought once the rest of the buildout is already behind schedule.
 
-[Call Paint-Techs LLC for a free painting quote in Jacksonville](tel:+19047627062) to get commercial painting on your remodel calendar early, especially if the work has to happen around business hours.
+[Call Paint-Techs LLC for a free painting quote in Jacksonville](phone) to get commercial painting on your remodel calendar early, especially if the work has to happen around business hours.
 
 ## Frequently asked questions
 

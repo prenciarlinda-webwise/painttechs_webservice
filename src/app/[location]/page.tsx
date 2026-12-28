@@ -22,7 +22,8 @@ import {
 } from '@/lib/schema';
 import { locationsData, getLocationBySlug } from '@/data/locations';
 import { getSortedTestimonials } from '@/data/testimonials';
-import { BUSINESS_INFO, getPhoneLink } from '@/lib/constants';
+import { BUSINESS_INFO } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
 
 // Renders **bold** runs inside a line of the long description.
 function renderInline(text: string): ReactNode[] {
@@ -213,9 +214,9 @@ export default async function LocationPage({ params }: LocationPageProps) {
         <Button href="#quote" variant="primary" size="lg">
           Get a free quote
         </Button>
-        <Button href={getPhoneLink()} variant="white" size="lg" external>
+        <PhoneLink location="hero" className="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer">
           Call {BUSINESS_INFO.phone}
-        </Button>
+        </PhoneLink>
       </PageHero>
 
       {/* Direct answer, long description and the quote form.

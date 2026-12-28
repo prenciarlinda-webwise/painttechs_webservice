@@ -1,5 +1,7 @@
 // FAQ data for FAQ page and schema markup
 
+import { BUSINESS_INFO } from '@/lib/constants';
+
 export interface FAQItem {
   question: string;
   answer: string;
@@ -10,7 +12,7 @@ export const faqData: FAQItem[] = [
   // General Questions
   {
     question: 'How do I get a free quote from Paint-Techs?',
-    answer: 'Getting a free quote is easy! Simply click the WhatsApp button on our website to message us directly, or call us at (904) 762-7062. We\'ll schedule a convenient time to visit your property, discuss your project, and provide a detailed, no-obligation estimate.',
+    answer: `Getting a free quote is easy! Simply click the WhatsApp button on our website to message us directly, or call us at ${BUSINESS_INFO.phone}. We'll schedule a convenient time to visit your property, discuss your project, and provide a detailed, no-obligation estimate.`,
     category: 'General',
   },
   {

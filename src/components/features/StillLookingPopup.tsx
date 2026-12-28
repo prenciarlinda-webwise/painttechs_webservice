@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import QuickQuoteForm from '@/components/features/QuickQuoteForm';
-import { BUSINESS_INFO, getPhoneLink } from '@/lib/constants';
+import { BUSINESS_INFO } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
 
 const SESSION_KEY = 'ptStillLookingShown';
 const DWELL_MS = 60000;
@@ -76,9 +77,9 @@ export default function StillLookingPopup({ locationName = 'Jacksonville', promo
               Skip the search — talk to a real Paint-Techs estimator right now.
             </p>
             <div className="mt-6 space-y-3">
-              <a href={getPhoneLink()} className="btn btn-primary w-full">
+              <PhoneLink location="body" className="btn btn-primary w-full">
                 Call now — {BUSINESS_INFO.phone}
-              </a>
+              </PhoneLink>
               <button type="button" onClick={() => setShowQuoteForm(true)} className="btn btn-outline w-full">
                 Or get a free quote instead
               </button>

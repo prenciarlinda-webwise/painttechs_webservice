@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { linkPhones } from '@/components/tracking/PhoneLink';
 
 interface FaqListProps {
   faqs: { question: string; answer: ReactNode }[];
@@ -31,7 +32,9 @@ export default function FaqList({ faqs, defaultOpen = 0, className = '' }: FaqLi
               <path strokeLinecap="square" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </summary>
-          <div className="pb-6 pr-11 max-w-[70ch] text-ink-soft">{faq.answer}</div>
+          <div className="pb-6 pr-11 max-w-[70ch] text-ink-soft">
+            {typeof faq.answer === 'string' ? linkPhones(faq.answer) : faq.answer}
+          </div>
         </details>
       ))}
     </div>

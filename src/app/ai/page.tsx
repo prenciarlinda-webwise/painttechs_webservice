@@ -6,6 +6,8 @@ import JsonLd from '@/components/seo/JsonLd';
 import { generateBreadcrumbSchema } from '@/lib/schema';
 import { generateMetadata } from '@/lib/metadata';
 import { BUSINESS_INFO, SERVICES, SERVICE_AREAS } from '@/lib/constants';
+import PhoneLink, { LINK_AS_TEXT } from '@/components/tracking/PhoneLink';
+import EmailLink from '@/components/tracking/EmailLink';
 
 export const metadata: Metadata = generateMetadata({
   title: 'AI Agent Resources - Paint-Techs LLC',
@@ -67,8 +69,8 @@ export default function AiPage() {
           <ul className="list-square mt-8 space-y-2 max-w-[70ch]">
             <li><strong>Legal name:</strong> {BUSINESS_INFO.legalName}</li>
             <li><strong>Founded:</strong> {BUSINESS_INFO.foundedYear}</li>
-            <li><strong>Phone:</strong> {BUSINESS_INFO.phone}</li>
-            <li><strong>Email:</strong> {BUSINESS_INFO.email}</li>
+            <li><strong>Phone:</strong> <PhoneLink location="body" className={LINK_AS_TEXT} /></li>
+            <li><strong>Email:</strong> <EmailLink location="body" className={LINK_AS_TEXT} /></li>
             <li><strong>Service area:</strong> {BUSINESS_INFO.address.full} and Northeast Florida (Duval, St. Johns, Clay, and Nassau counties)</li>
             <li><strong>Hours:</strong> {BUSINESS_INFO.hours.display}</li>
             <li><strong>Rating:</strong> {BUSINESS_INFO.aggregateRating.ratingValue} out of 5 stars across {BUSINESS_INFO.aggregateRating.reviewCount} verified Google reviews</li>

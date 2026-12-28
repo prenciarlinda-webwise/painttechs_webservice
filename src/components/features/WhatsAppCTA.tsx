@@ -1,7 +1,8 @@
 'use client';
 
-import { BUSINESS_INFO, getPhoneLink } from '@/lib/constants';
-import { Button, Container } from '@/components/ui';
+import { BUSINESS_INFO } from '@/lib/constants';
+import { Container } from '@/components/ui';
+import PhoneLink from '@/components/tracking/PhoneLink';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
 
 interface WhatsAppCTAProps {
@@ -19,7 +20,6 @@ export default function WhatsAppCTA({
   subtitle = 'Request a free quote and a Paint-Techs estimator will reply within 24 hours.',
   variant = 'default',
 }: WhatsAppCTAProps) {
-  const phoneLink = getPhoneLink();
   const compact = variant === 'compact';
 
   return (
@@ -36,9 +36,15 @@ export default function WhatsAppCTA({
           >
             Get Free Quote
           </QuoteFormButton>
-          <Button href={phoneLink} variant="white" size="lg" external title="Call Jacksonville Painters">
+          <PhoneLink
+            location="body"
+            className="btn btn-outline-light btn-lg"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Call Jacksonville Painters"
+          >
             Call {BUSINESS_INFO.phone}
-          </Button>
+          </PhoneLink>
         </div>
       </Container>
     </section>

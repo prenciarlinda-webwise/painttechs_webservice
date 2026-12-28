@@ -21,6 +21,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Tracking
+
+Google Tag Manager is the only tag loader. The site gives it two dataLayer events and nothing else: `page_context` on every page view and `form_success` when the quote form hands a request to WhatsApp (`src/lib/tracking.ts`). Calls and emails are read by GTM from the links themselves, so every phone number and email address on a page goes through `src/components/tracking/PhoneLink.tsx` and `EmailLink.tsx`.
+
+- `NEXT_PUBLIC_GTM_ID` must be set wherever `npm run build` runs (see `.env.example`). The build stops with an error when it is missing or malformed. `npm run dev` works without it and loads no tags.
+- `npm test` runs the tracking tests. `npm run build && npm run test:rendered` checks the built pages for phone numbers or email addresses that are not links.
+- A new `page.tsx` needs a line in `src/lib/pageType.ts`; the tests fail until it has one.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

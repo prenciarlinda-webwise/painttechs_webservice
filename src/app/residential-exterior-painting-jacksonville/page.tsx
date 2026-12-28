@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { BUSINESS_INFO, getWhatsAppLink, getPhoneLink } from '@/lib/constants';
-import { Button, Container, PageHero, FaqList } from '@/components/ui';
+import { BUSINESS_INFO, getWhatsAppLink } from '@/lib/constants';
+import { Container, PageHero, FaqList } from '@/components/ui';
+import PhoneLink from '@/components/tracking/PhoneLink';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
 import ProjectGallery from '@/components/pages/ProjectGallery';
@@ -113,9 +114,9 @@ export default function ResidentialExteriorPaintingProject() {
         <QuoteFormButton variant="primary" size="lg" title="Request a free painting quote" promoTag="project-hero-residential-exterior-painting-jacksonville">
           Get Free Quote
         </QuoteFormButton>
-        <Button href={getPhoneLink()} variant="white" size="lg" external>
+        <PhoneLink location="hero" className="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer">
           Call {BUSINESS_INFO.phone}
-        </Button>
+        </PhoneLink>
       </PageHero>
 
       {/* Project photos */}
@@ -216,9 +217,7 @@ export default function ResidentialExteriorPaintingProject() {
               WhatsApp Us Now
             </a>{' '}
             or call us directly at{' '}
-            <a href={getPhoneLink()} className="link">
-              {BUSINESS_INFO.phone}
-            </a>
+            <PhoneLink location="body" className="link" />
             .
           </p>
           <h3 className="mt-16">Related Services</h3>

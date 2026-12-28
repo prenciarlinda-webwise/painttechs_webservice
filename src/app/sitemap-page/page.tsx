@@ -7,6 +7,7 @@ import { generateBreadcrumbSchema } from '@/lib/schema';
 import { generateMetadata } from '@/lib/metadata';
 import { locationsData } from '@/data/locations';
 import { SERVICES, BUSINESS_INFO } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
 
 export const metadata: Metadata = generateMetadata({
   title: 'Sitemap - Paint-Techs LLC',
@@ -118,9 +119,9 @@ export default function SitemapPage() {
             <Button href="/gallery" variant="outline">
               View Gallery
             </Button>
-            <a href={`tel:${BUSINESS_INFO.phoneRaw}`} className="btn btn-outline">
+            <PhoneLink location="body" className="btn btn-outline">
               Call {BUSINESS_INFO.phone}
-            </a>
+            </PhoneLink>
           </div>
           <p className="mt-10 text-ink-soft">
             Looking for the XML sitemap for search engines?{' '}

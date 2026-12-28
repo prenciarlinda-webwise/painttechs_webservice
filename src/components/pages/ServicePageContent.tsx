@@ -1,12 +1,13 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { Container, Button, PageHero, CropImage, FaqList } from '@/components/ui';
+import { Container, PageHero, CropImage, FaqList } from '@/components/ui';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
 import PricingSnapshot from '@/components/sections/PricingSnapshot';
 import RelatedArticles from '@/components/sections/RelatedArticles';
 import JsonLd from '@/components/seo/JsonLd';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
+import PhoneLink from '@/components/tracking/PhoneLink';
 import { generateServiceSchema, generateFAQSchema, generateBreadcrumbSchema } from '@/lib/schema';
 import { servicesData, getServiceBySlug } from '@/data/services';
 import { BUSINESS_INFO, SERVICE_AREAS } from '@/lib/constants';
@@ -275,9 +276,9 @@ export default function ServicePageContent({ slug }: ServicePageContentProps) {
         >
           Get Free Quote
         </QuoteFormButton>
-        <Button href={`tel:${BUSINESS_INFO.phoneRaw}`} variant="white" size="lg" external>
+        <PhoneLink location="hero" className="btn btn-outline-light btn-lg" target="_blank" rel="noopener noreferrer">
           Call {BUSINESS_INFO.phone}
-        </Button>
+        </PhoneLink>
       </PageHero>
 
       {/* Overview: text beside a bright job photo */}

@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
+import { assertGtmId } from "./src/lib/gtm-id";
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
@@ -21,4 +23,10 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Next calls this with the phase it is running in. Only a production build is stopped
+// when the Google Tag Manager container ID is missing or malformed: local development and
+// the running server do not need the variable.
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD) assertGtmId(process.env.NEXT_PUBLIC_GTM_ID);
+  return nextConfig;
+}

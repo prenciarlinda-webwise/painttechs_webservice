@@ -137,9 +137,5 @@ export const getWhatsAppLink = (customMessage?: string) => {
   return `https://wa.me/${BUSINESS_INFO.whatsapp.replace('+', '')}?text=${message}`;
 };
 
-export const getPhoneLink = () => `tel:${BUSINESS_INFO.phoneRaw}`;
-
-export const getEmailLink = (subject?: string) => {
-  const base = `mailto:${BUSINESS_INFO.email}`;
-  return subject ? `${base}?subject=${encodeURIComponent(subject)}` : base;
-};
+// Phone and email links are not built here. Every number and address on a page goes through
+// components/tracking/PhoneLink.tsx and EmailLink.tsx, which read phoneRaw and email above.

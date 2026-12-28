@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import { Button, Container } from '@/components/ui';
-import { BUSINESS_INFO, getPhoneLink } from '@/lib/constants';
+import { Container } from '@/components/ui';
+import { BUSINESS_INFO } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
 
 interface HeroProps {
@@ -40,9 +41,15 @@ export default function Hero({
             >
               Get Free Quote
             </QuoteFormButton>
-            <Button href={getPhoneLink()} variant="white" size="lg" external title="Call Jacksonville Painters">
+            <PhoneLink
+              location="hero"
+              className="btn btn-outline-light btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Call Jacksonville Painters"
+            >
               Call {BUSINESS_INFO.phone}
-            </Button>
+            </PhoneLink>
           </div>
         </div>
       </Container>

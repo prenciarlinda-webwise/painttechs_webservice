@@ -348,6 +348,17 @@
   color: var(--color-cobalt-dark);
 }
 
+/* A phone number or email address written inside a sentence is a link, so it can be tapped,
+   but it keeps the look of the sentence around it. Stays below the .prose rules above. */
+a.link-as-text,
+a.link-as-text:hover,
+.prose a.link-as-text,
+.prose a.link-as-text:hover {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
 .prose blockquote {
   @apply my-6 pl-5 italic;
   color: var(--color-ink-soft);

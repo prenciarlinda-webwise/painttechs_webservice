@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useForm, ValidationError } from '@formspree/react';
-import { BUSINESS_INFO, FORMSPREE_ID, SERVICES, getPhoneLink } from '@/lib/constants';
+import { BUSINESS_INFO, FORMSPREE_ID, SERVICES } from '@/lib/constants';
+import PhoneLink from '@/components/tracking/PhoneLink';
 
 interface QuoteFormProps {
   isOpen: boolean;
@@ -71,12 +72,12 @@ export default function WhatsAppForm({ isOpen, onClose, defaultService = '' }: Q
             Thanks, {formData.name.split(' ')[0] || 'there'} — a Paint-Techs estimator will be in touch within 24 hours about your {formData.serviceType.toLowerCase() || 'painting'} project.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={getPhoneLink()}
+            <PhoneLink
+              location="form"
               className="inline-flex items-center justify-center gap-2 bg-cobalt hover:bg-cobalt-dark text-white font-semibold py-3 px-5 text-sm transition"
             >
               Call now — {BUSINESS_INFO.phone}
-            </a>
+            </PhoneLink>
             <button
               onClick={onClose}
               className="inline-flex items-center justify-center gap-2 border border-line text-ink hover:bg-primer font-semibold py-3 px-5 text-sm transition"
