@@ -23,10 +23,19 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Tracking
 
-Google Tag Manager is the only tag loader. The site gives it two dataLayer events and nothing else: `page_context` on every page view and `form_success` when the quote form hands a request to WhatsApp (`src/lib/tracking.ts`). Calls and emails are read by GTM from the links themselves, so every phone number and email address on a page goes through `src/components/tracking/PhoneLink.tsx` and `EmailLink.tsx`.
+Google Tag Manager is the only tag loader. The site gives it two dataLayer events and nothing else: `page_context` on every page view, and `form_success` after a server has confirmed a form (`src/lib/tracking.ts`). Calls, emails and WhatsApp chats are read by GTM from the links themselves, so every one of them on a page goes through `src/components/tracking/PhoneLink.tsx`, `EmailLink.tsx` or `WhatsAppLink.tsx`.
 
-- `NEXT_PUBLIC_GTM_ID` must be set wherever `npm run build` runs (see `.env.example`). The build stops with an error when it is missing or malformed. `npm run dev` works without it and loads no tags.
-- `npm test` runs the tracking tests. `npm run build && npm run test:rendered` checks the built pages for phone numbers or email addresses that are not links.
+The quote form posts to no server: its button is a WhatsApp link with the request already written. It counts as a WhatsApp click and pushes no `form_success`, so nothing on the site pushes that event today.
+
+Required variables. `npm run build` first runs `scripts/check-env.mjs`, which stops the build and names every one that is missing or malformed (the list is `src/lib/required-env.mjs`):
+
+| Variable | What it is | Where to set it |
+|---|---|---|
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container ID | Environment variables of the hosting panel, any CI that builds the site, `.env.local` for a local build |
+
+The value is put into the pages when they are built, so a changed value needs a new build. Build with `npm run build`, not `next build`, which skips the check. `npm run dev` works without the variable and loads no tags.
+
+- `npm test` runs the tests and `npm run typecheck` checks the types of the site and of the tests. `npm run build && npm run test:rendered` checks the built pages for phone numbers or email addresses that are not links, and for WhatsApp links without a location.
 - A new `page.tsx` needs a line in `src/lib/pageType.ts`; the tests fail until it has one.
 
 ## Learn More

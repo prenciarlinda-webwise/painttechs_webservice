@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-env.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "test:rendered": "node scripts/check-rendered-links.mjs"
   },
   "dependencies": {

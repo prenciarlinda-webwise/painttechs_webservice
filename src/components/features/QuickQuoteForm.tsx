@@ -1,9 +1,9 @@
 'use client';
 
-import { FormEvent, useRef, useState } from 'react';
-import { SERVICES, getWhatsAppLink, BUSINESS_INFO } from '@/lib/constants';
+import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { SERVICES, BUSINESS_INFO } from '@/lib/constants';
 import PhoneLink from '@/components/tracking/PhoneLink';
-import { trackFormSuccess } from '@/lib/tracking';
+import WhatsAppLink from '@/components/tracking/WhatsAppLink';
 
 interface QuickQuoteFormProps {
   locationName: string;
@@ -36,64 +36,71 @@ function buildMessage(fields: {
   ].join('\n');
 }
 
-// One step: pressing the button opens WhatsApp with the request already written, addressed
-// to the business. The visitor presses send there. Nothing is posted to a server.
+// One step: the button of a filled-in form is a WhatsApp link with the request already
+// written, addressed to the business. The visitor presses it, WhatsApp opens, and they press
+// send there. Nothing is posted to a server, nothing is opened by script, and the form
+// reports no lead: GTM counts the press as a WhatsApp click, from the link itself.
 export default function QuickQuoteForm({ locationName, defaultService = '', promoTag }: QuickQuoteFormProps) {
-  // Set once WhatsApp has been opened; the same link is then offered again in case the
-  // browser blocked the new tab or the visitor closed it.
-  const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
-  // True once this form has handed its request to WhatsApp. A second submit (a double
-  // click, Enter pressed twice) is ignored, so one chat is opened and one lead is counted.
-  const handedOff = useRef(false);
+  const sendLink = useRef<HTMLAnchorElement>(null);
+  // The request as a WhatsApp message, once the form passes the browser's own checks. Null
+  // while a required field is empty or a value is refused: there is then no WhatsApp link
+  // to press at all, only a button that makes the browser point at the field.
+  const [message, setMessage] = useState<string | null>(null);
+  // True once the visitor has pressed the WhatsApp link. The form then says what is left to
+  // do in WhatsApp. It never says the request was sent, because it cannot know.
+  const [opened, setOpened] = useState(false);
+  // Set when the link should take the focus as soon as it is drawn.
+  const focusLink = useRef(false);
 
+  function readMessage(form: HTMLFormElement): string | null {
+    if (!form.checkValidity()) return null;
+    const data = new FormData(form);
+    const value = (field: string) => String(data.get(field) ?? '').trim();
+    return buildMessage({
+      name: value('name'),
+      phone: value('phone'),
+      email: value('email'),
+      service: value('serviceType'),
+      project: value('project'),
+      locationName,
+      page: `paint-techs.com${window.location.pathname}${promoTag ? ` (ref: ${promoTag})` : ''}`,
+    });
+  }
+
+  // An incomplete form never gets here: the browser stops it and names the field. This is
+  // reached only when every field is valid but the page has not noticed, as when a browser
+  // fills them in without telling it. Nothing is sent from here either: the link is drawn
+  // and takes the focus, and the visitor presses it.
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (handedOff.current) return;
-    handedOff.current = true;
-    const data = new FormData(e.currentTarget);
-    const value = (field: string) => String(data.get(field) ?? '').trim();
-    const link = getWhatsAppLink(
-      buildMessage({
-        name: value('name'),
-        phone: value('phone'),
-        email: value('email'),
-        service: value('serviceType'),
-        project: value('project'),
-        locationName,
-        page: `paint-techs.com${window.location.pathname}${promoTag ? ` (ref: ${promoTag})` : ''}`,
-      }),
-    );
-    setWhatsappLink(link);
-    // The hand-off to WhatsApp is the lead. Only the fact is recorded, never what was typed,
-    // and before the chat opens, because that can take this tab to WhatsApp.
-    trackFormSuccess('whatsapp', 'form');
-    // Opened inside the click itself, so browsers treat it as the visitor's own action.
-    // If a new tab is refused, WhatsApp opens in this one instead.
-    const opened = window.open(link, '_blank');
-    if (opened) opened.opener = null;
-    else window.location.href = link;
+    const next = readMessage(e.currentTarget);
+    setMessage(next);
+    if (next === null) return;
+    if (sendLink.current) sendLink.current.focus();
+    else focusLink.current = true;
   }
 
-  if (whatsappLink) {
-    return (
-      <div className="w-full max-w-md bg-white p-6 md:p-8 text-ink">
-        <h3 className="pr-8 text-ink">One more tap: press send in WhatsApp.</h3>
-        <p className="mt-2 text-ink-soft">
-          WhatsApp opened with your {locationName} quote request already written. Press send there and a
-          Paint-Techs estimator will reply within 24 hours.
-        </p>
-        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 w-full">
-          Open WhatsApp again
-        </a>
-        <PhoneLink location="form" className="btn btn-outline mt-3 w-full">
-          Or call now: {BUSINESS_INFO.phone}
-        </PhoneLink>
-      </div>
-    );
+  // With the link in place of the button, Enter in a field would do nothing. It moves the
+  // focus to the link instead, where a second Enter opens WhatsApp.
+  function handleKeyDown(e: KeyboardEvent<HTMLFormElement>) {
+    if (e.key !== 'Enter' || message === null || !(e.target instanceof HTMLInputElement)) return;
+    e.preventDefault();
+    sendLink.current?.focus();
   }
+
+  useEffect(() => {
+    if (!focusLink.current || message === null) return;
+    focusLink.current = false;
+    sendLink.current?.focus();
+  }, [message]);
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-md bg-white p-6 md:p-8 text-ink">
+    <form
+      onSubmit={handleSubmit}
+      onChange={(e) => setMessage(readMessage(e.currentTarget))}
+      onKeyDown={handleKeyDown}
+      className="w-full max-w-md bg-white p-6 md:p-8 text-ink"
+    >
       <div className="mb-5 pr-8">
         <h3 className="text-ink">Request a free quote in {locationName}</h3>
         <p className="mt-1 text-sm text-ink-soft">Free, no-obligation. Replies within 24h.</p>
@@ -157,13 +164,38 @@ export default function QuickQuoteForm({ locationName, defaultService = '', prom
         </div>
       </div>
 
-      <button type="submit" className="btn btn-primary mt-4 w-full">
-        Send my request on WhatsApp
-      </button>
+      {message === null ? (
+        <button type="submit" className="btn btn-primary mt-4 w-full">
+          Send my request on WhatsApp
+        </button>
+      ) : (
+        <WhatsAppLink
+          ref={sendLink}
+          location="form"
+          message={message}
+          className="btn btn-primary mt-4 w-full"
+          onClick={() => setOpened(true)}
+        >
+          Send my request on WhatsApp
+        </WhatsAppLink>
+      )}
 
-      <p className="mt-3 text-sm text-ink-soft">
-        Opens WhatsApp with your request written for you. Free quote, reply within 24 hours.
-      </p>
+      {opened ? (
+        <div role="status" className="mt-4">
+          <p className="font-semibold text-ink">One more tap: press send in WhatsApp.</p>
+          <p className="mt-1 text-sm text-ink-soft">
+            WhatsApp opened with your {locationName} quote request already written. Press send there and a
+            Paint-Techs estimator will reply within 24 hours.
+          </p>
+          <PhoneLink location="form" className="btn btn-outline mt-3 w-full">
+            Or call now: {BUSINESS_INFO.phone}
+          </PhoneLink>
+        </div>
+      ) : (
+        <p className="mt-3 text-sm text-ink-soft">
+          Opens WhatsApp with your request written for you. Free quote, reply within 24 hours.
+        </p>
+      )}
     </form>
   );
 }

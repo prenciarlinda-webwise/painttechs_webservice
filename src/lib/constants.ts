@@ -1,9 +1,11 @@
 // Paint-Techs LLC Business Information
 // NAP (Name, Address, Phone) - Consistent across all pages for Local SEO
 
-// Formspree form endpoint (https://formspree.io/f/mojgykjy). Not used by the live quote
-// form at the moment: Formspree rejects its requests, so the form hands the request to
-// WhatsApp instead (components/features/QuickQuoteForm.tsx).
+// Formspree form endpoint (https://formspree.io/f/mojgykjy). No form a visitor can reach
+// posts to it at the moment: Formspree rejects its requests, so the quote form hands the
+// request to WhatsApp instead (components/features/QuickQuoteForm.tsx). The only code that
+// still reads it is the retired multi-step form (components/features/WhatsAppForm.tsx),
+// which no page renders.
 export const FORMSPREE_ID = 'mojgykjy';
 
 export const BUSINESS_INFO = {
@@ -128,14 +130,10 @@ export const SERVICES = [
   },
 ] as const;
 
-export const WHATSAPP_MESSAGE = encodeURIComponent(
-  'Hi Paint-Techs! I\'m interested in getting a free quote for painting services. Can you help me?'
-);
+// The message a WhatsApp chat opens with when a link gives none of its own.
+export const WHATSAPP_MESSAGE =
+  'Hi Paint-Techs! I\'m interested in getting a free quote for painting services. Can you help me?';
 
-export const getWhatsAppLink = (customMessage?: string) => {
-  const message = customMessage ? encodeURIComponent(customMessage) : WHATSAPP_MESSAGE;
-  return `https://wa.me/${BUSINESS_INFO.whatsapp.replace('+', '')}?text=${message}`;
-};
-
-// Phone and email links are not built here. Every number and address on a page goes through
-// components/tracking/PhoneLink.tsx and EmailLink.tsx, which read phoneRaw and email above.
+// Phone, email and WhatsApp links are not built here. Every one of them on a page goes
+// through components/tracking/PhoneLink.tsx, EmailLink.tsx and WhatsAppLink.tsx, which read
+// phoneRaw, email and whatsapp above.

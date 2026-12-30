@@ -1,6 +1,4 @@
 import type { NextConfig } from "next";
-import { PHASE_PRODUCTION_BUILD } from "next/constants";
-import { assertGtmId } from "./src/lib/gtm-id";
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
@@ -23,10 +21,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-// Next calls this with the phase it is running in. Only a production build is stopped
-// when the Google Tag Manager container ID is missing or malformed: local development and
-// the running server do not need the variable.
-export default function config(phase: string): NextConfig {
-  if (phase === PHASE_PRODUCTION_BUILD) assertGtmId(process.env.NEXT_PUBLIC_GTM_ID);
-  return nextConfig;
-}
+// Keep this a plain object export. A host can import this file into a config it generates and
+// merge an object only: a config function is dropped there, with every redirect above. For the
+// same reason nothing may import this file, and the check of the required environment
+// variables is its own step before the build (scripts/check-env.mjs, run by prebuild in
+// package.json).
+export default nextConfig;

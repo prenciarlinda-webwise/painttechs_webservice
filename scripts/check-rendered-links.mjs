@@ -1,6 +1,6 @@
 // Reads the pages Next prerendered (run after `next build`) and fails when a phone number
-// or an email address is shown as plain text, when a tel: or mailto: link is not in the
-// agreed form, or when a page is missing the Google Tag Manager container. This is the
+// or an email address is shown as plain text, when a tel:, mailto: or WhatsApp link is not in
+// the agreed form, or when a page is missing the Google Tag Manager container. This is the
 // check on what visitors actually get; tests/scan.test.ts is the check on the source.
 //
 //   npm run build && npm run test:rendered
@@ -29,7 +29,7 @@ function htmlFiles(dir) {
 }
 
 const attribute = (attrs, name) => new RegExp(`\\b${name}="([^"]*)"`).exec(attrs)?.[1];
-const unescape = (value) => value.replace(/&amp;/g, '&');
+const unescape = (value) => value.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 
 const files = htmlFiles(OUT);
 if (files.length === 0) {
@@ -41,6 +41,7 @@ const problems = [];
 const containers = new Set();
 let phoneLinks = 0;
 let emailLinks = 0;
+let whatsappLinks = 0;
 
 for (const file of files) {
   const page = path.relative(OUT, file);
@@ -68,9 +69,10 @@ for (const file of files) {
     const location = attribute(attrs, 'data-track-location');
     const isPhone = href.startsWith('tel:');
     const isEmail = href.startsWith('mailto:');
-    if (!isPhone && !isEmail) {
-      // WhatsApp and every other link stay ordinary links. Their text is checked below.
-      if (location !== undefined) problems.push(`${page}: data-track-location on a link that is not tel: or mailto: (${href})`);
+    const isWhatsApp = /wa\.me|whatsapp/i.test(href);
+    if (!isPhone && !isEmail && !isWhatsApp) {
+      // Every other link stays an ordinary link. Its text is checked below.
+      if (location !== undefined) problems.push(`${page}: data-track-location on a link that is not tel:, mailto: or wa.me (${href})`);
       // A blog post writes a call link as [words](phone). It must not come out as a URL.
       if (/(^|\/)phone$/.test(href)) problems.push(`${page}: a call link from a blog post was not turned into a tel: link`);
       return all;
@@ -79,16 +81,20 @@ for (const file of files) {
       phoneLinks += 1;
       const number = href.slice('tel:'.length);
       if (!E164.test(number)) problems.push(`${page}: tel link "${number}" is not E.164`);
+    } else if (isWhatsApp) {
+      whatsappLinks += 1;
+      if (!/^https:\/\/wa\.me\/[1-9]\d{6,14}(\?text=[^\s&]+)?$/.test(href)) problems.push(`${page}: WhatsApp link "${href}" is not https://wa.me/<number>`);
     } else {
       emailLinks += 1;
       const address = href.slice('mailto:'.length).split('?')[0];
       if (!ADDRESS.test(address)) problems.push(`${page}: mailto link "${address}" is not an email address`);
     }
-    const kind = isPhone ? 'tel' : 'mailto';
+    const kind = isPhone ? 'tel' : isWhatsApp ? 'WhatsApp' : 'mailto';
     if (!location) problems.push(`${page}: ${kind} link without data-track-location`);
     else if (!LOCATIONS.includes(location)) problems.push(`${page}: data-track-location="${location}" is not allowed`);
     if (/\bonclick=/i.test(attrs)) problems.push(`${page}: ${kind} link with an inline onclick`);
-    return ' ';
+    // The words of a WhatsApp link are still checked below for a number or an address.
+    return isWhatsApp ? all : ' ';
   });
 
   const text = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ');
@@ -104,6 +110,7 @@ for (const file of files) {
 if (containers.size > 1) problems.push(`more than one Google Tag Manager container in the built pages: ${[...containers].join(', ')}`);
 if (phoneLinks === 0) problems.push('no tel: link found in any page');
 if (emailLinks === 0) problems.push('no mailto: link found in any page');
+if (whatsappLinks === 0) problems.push('no WhatsApp link found in any page');
 
 if (problems.length) {
   const unique = [...new Set(problems)];
@@ -113,6 +120,6 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `OK: ${files.length} prerendered pages, ${phoneLinks} phone links and ${emailLinks} email links, ` +
+  `OK: ${files.length} prerendered pages, ${phoneLinks} phone, ${emailLinks} email and ${whatsappLinks} WhatsApp links, ` +
     `every number and address is a link with a location, container ${[...containers][0]} on every page.`,
 );

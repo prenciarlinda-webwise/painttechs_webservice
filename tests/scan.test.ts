@@ -15,6 +15,7 @@ const TRACKING = 'src/lib/tracking.ts';
 const LOADER = 'src/components/tracking/GoogleTagManager.tsx';
 const PHONE_LINK = 'src/components/tracking/PhoneLink.tsx';
 const EMAIL_LINK = 'src/components/tracking/EmailLink.tsx';
+const WHATSAPP_LINK = 'src/components/tracking/WhatsAppLink.tsx';
 // The one config object: the number and the address are written here and nowhere else.
 const CONFIG = 'src/lib/constants.ts';
 // The checker of the built pages names the link schemes and the attribute it looks for.
@@ -52,7 +53,7 @@ describe('the scan itself', () => {
   it('reads the source tree', () => {
     const names = files.map((f) => f.file);
     expect(files.length).toBeGreaterThan(80);
-    for (const file of [TRACKING, LOADER, PHONE_LINK, EMAIL_LINK, CONFIG, RENDERED_CHECK, 'next.config.ts']) {
+    for (const file of [TRACKING, LOADER, PHONE_LINK, EMAIL_LINK, WHATSAPP_LINK, CONFIG, RENDERED_CHECK, 'next.config.ts']) {
       expect(names).toContain(file);
     }
     expect(names).toContain('src/data/blog-posts.ts');
@@ -62,6 +63,7 @@ describe('the scan itself', () => {
   it('would notice a number, an address or a link scheme', () => {
     expect(hits(/tel:/, [])).not.toEqual([]);
     expect(hits(/mailto:/, [])).not.toEqual([]);
+    expect(hits(WHATSAPP, [])).not.toEqual([]);
     expect(hits(PHONE, [])).not.toEqual([]);
     expect(hits(EMAIL, [])).not.toEqual([]);
     expect(hits(/dataLayer/, [])).not.toEqual([]);
@@ -83,8 +85,8 @@ describe('GTM is the only tag loader', () => {
     expect(hits(/googletagmanager\.com/, [LOADER])).toEqual([]);
   });
 
-  it('reads the container ID from NEXT_PUBLIC_GTM_ID in the loader and the build guard only', () => {
-    expect(hits(/NEXT_PUBLIC_GTM_ID/, [LOADER, 'next.config.ts', 'src/lib/gtm-id.ts'])).toEqual([]);
+  it('reads the container ID from NEXT_PUBLIC_GTM_ID in the loader and the build check only', () => {
+    expect(hits(/NEXT_PUBLIC_GTM_ID/, [LOADER, 'src/lib/required-env.mjs'])).toEqual([]);
   });
 });
 
@@ -104,10 +106,24 @@ describe('the dataLayer contract', () => {
     ]);
   });
 
-  it('calls trackFormSuccess from the quote form only', () => {
-    expect(hits(/trackFormSuccess\s*\(/, [TRACKING])).toEqual([
-      expect.stringMatching(/^src\/components\/features\/QuickQuoteForm\.tsx:\d+: trackFormSuccess\('whatsapp', 'form'\);$/),
-    ]);
+  // The one form of the site hands off to WhatsApp, which is not a form lead.
+  it('calls trackFormSuccess nowhere: no form a visitor can reach is confirmed by a server', () => {
+    expect(hits(/trackFormSuccess/, [TRACKING])).toEqual([]);
+  });
+
+  // The old multi-step form posts to Formspree without the reCAPTCHA checkbox and without
+  // form_success. It must get both before a page shows it again.
+  it('renders the retired Formspree form on no page', () => {
+    const retiredForm = ['src/components/features/WhatsAppForm.tsx', 'src/components/features/WhatsAppButtonWithForm.tsx'];
+    expect(hits(/\bWhatsAppForm\b|\bWhatsAppButtonWithForm\b/, retiredForm)).toEqual([]);
+    expect(hits(/formspree/i, [...retiredForm, CONFIG])).toEqual([]);
+    expect(hits(/\bFORMSPREE_ID\b/, [...retiredForm, CONFIG])).toEqual([]);
+  });
+
+  it('keeps no attribution of its own', () => {
+    expect(hits(/document\.referrer|\bgclid\b|\bfbclid\b|URLSearchParams|first_?touch/i)).toEqual([]);
+    // The one utm_ in the source is on the credit link to the agency, an outgoing address.
+    expect(hits(/utm_/).filter((hit) => !/href="https:\/\/www\.klikoom\.com\//.test(hit))).toEqual([]);
   });
 
   it('calls trackPageContext from the page context component only', () => {
@@ -129,7 +145,7 @@ describe('the dataLayer contract', () => {
     expect(hits(/\bonclick\s*=/)).toEqual([]);
   });
 
-  it('listens for clicks nowhere: phone and email clicks are read by GTM from the links', () => {
+  it('listens for clicks nowhere: phone, email and WhatsApp clicks are read by GTM from the links', () => {
     expect(hits(/addEventListener\(\s*['"`](click|mousedown|pointerdown|touchstart)['"`]/)).toEqual([]);
   });
 });
@@ -147,7 +163,9 @@ const PHONE = new RegExp(
 // Any address, apart from the reserved example.com used as a form placeholder.
 const EMAIL = /[A-Za-z0-9._%+-]+@(?!example\.com\b)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/;
 
-describe('phone numbers and email addresses', () => {
+const WHATSAPP = /wa\.me|(api|web)\.whatsapp\.com|whatsapp:\/\//;
+
+describe('phone numbers, email addresses and WhatsApp links', () => {
   it('builds tel: links only in PhoneLink', () => {
     expect(hits(/tel:/, [PHONE_LINK, RENDERED_CHECK])).toEqual([]);
   });
@@ -156,8 +174,17 @@ describe('phone numbers and email addresses', () => {
     expect(hits(/mailto:/, [EMAIL_LINK, RENDERED_CHECK])).toEqual([]);
   });
 
-  it('sets data-track-location only in PhoneLink and EmailLink', () => {
-    expect(hits(/data-track-location/, [PHONE_LINK, EMAIL_LINK, RENDERED_CHECK])).toEqual([]);
+  it('builds WhatsApp links only in WhatsAppLink', () => {
+    expect(hits(WHATSAPP, [WHATSAPP_LINK, RENDERED_CHECK])).toEqual([]);
+    expect(hits(/BUSINESS_INFO\.whatsapp\b/, [WHATSAPP_LINK])).toEqual([]);
+  });
+
+  it('opens no window and leaves no page by script', () => {
+    expect(hits(/window\.open\s*\(|location\.(href\s*=[^=]|assign\s*\(|replace\s*\()/)).toEqual([]);
+  });
+
+  it('sets data-track-location only in the three link components', () => {
+    expect(hits(/data-track-location/, [PHONE_LINK, EMAIL_LINK, WHATSAPP_LINK, RENDERED_CHECK])).toEqual([]);
   });
 
   it('keeps the phone number in lib/constants.ts and nowhere else', () => {

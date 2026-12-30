@@ -1,9 +1,9 @@
 import Script from 'next/script';
-import { isValidGtmId } from '@/lib/gtm-id';
+import { isValidGtmId } from '@/lib/gtm-id.mjs';
 
 // Google Tag Manager is the only tag loader on the site. The container ID comes from
-// NEXT_PUBLIC_GTM_ID and nowhere else: next.config.ts stops a production build when it is
-// missing or malformed, so a deployed site always has one. In local development without the
+// NEXT_PUBLIC_GTM_ID and nowhere else: scripts/check-env.mjs stops a production build when it
+// is missing or malformed, so a deployed site always has one. In local development without the
 // variable nothing is loaded.
 const configured = process.env.NEXT_PUBLIC_GTM_ID;
 const GTM_ID = isValidGtmId(configured) ? configured : null;

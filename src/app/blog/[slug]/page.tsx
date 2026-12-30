@@ -10,8 +10,9 @@ import { getPublicImageSize } from '@/components/features/blogImages';
 import JsonLd from '@/components/seo/JsonLd';
 import { generateArticleSchema, generateBreadcrumbSchema, generateFAQSchema } from '@/lib/schema';
 import { blogPosts, getBlogPostBySlug, getRecentPosts } from '@/data/blog-posts';
-import { BUSINESS_INFO, getWhatsAppLink } from '@/lib/constants';
+import { BUSINESS_INFO } from '@/lib/constants';
 import PhoneLink, { PHONE_LINK_TARGET, linkPhones } from '@/components/tracking/PhoneLink';
+import WhatsAppLink from '@/components/tracking/WhatsAppLink';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -305,14 +306,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                               <PhoneLink location="body" className="btn btn-primary">
                                 Call {BUSINESS_INFO.phone}
                               </PhoneLink>
-                              <a
-                                href={getWhatsAppLink('Hi! I found your blog post and would like a free painting quote.')}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                              <WhatsAppLink
+                                location="body"
+                                message="Hi! I found your blog post and would like a free painting quote."
                                 className="btn btn-outline"
                               >
                                 WhatsApp Us
-                              </a>
+                              </WhatsAppLink>
                             </div>
                           </div>
                         )}

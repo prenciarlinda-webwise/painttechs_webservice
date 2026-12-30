@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { BUSINESS_INFO, getWhatsAppLink } from '@/lib/constants';
+import { BUSINESS_INFO } from '@/lib/constants';
 import { Container, PageHero } from '@/components/ui';
 import PhoneLink from '@/components/tracking/PhoneLink';
+import WhatsAppLink from '@/components/tracking/WhatsAppLink';
 import QuoteFormButton from '@/components/features/QuoteFormButton';
 import WhatsAppCTA from '@/components/features/WhatsAppCTA';
 import ProjectGallery from '@/components/pages/ProjectGallery';
@@ -222,14 +223,13 @@ export default function CommercialRetailRenovation() {
 
           <p className="mt-10 max-w-[70ch] text-ink-soft">
             Need professional painting for your business? Get a free, no-obligation quote today:{' '}
-            <a
-              href={getWhatsAppLink("Hi! I'm interested in commercial painting services for my business in Jacksonville. I saw your retail project and would like a free quote.")}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WhatsAppLink
+              location="body"
+              message="Hi! I'm interested in commercial painting services for my business in Jacksonville. I saw your retail project and would like a free quote."
               className="link"
             >
               WhatsApp Us Now
-            </a>{' '}
+            </WhatsAppLink>{' '}
             or call us directly at{' '}
             <PhoneLink location="body" className="link" />
             .
